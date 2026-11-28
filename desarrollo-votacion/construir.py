@@ -4,7 +4,7 @@ import base64, io, json, pathlib
 from PIL import Image
 aqui = pathlib.Path(__file__).parent
 img = {}
-for k in ('lc', 'sw', 'lg', 'vv'):
+for k in ('lc', 'sw', 'lg'):
     img[k] = []
     fotos = sorted((aqui / 'fotos').glob(f'{k}[0-9]*.jpg'), key=lambda f: int(f.stem[len(k):]))
     for f in fotos:
@@ -13,6 +13,10 @@ for k in ('lc', 'sw', 'lg', 'vv'):
         b = io.BytesIO(); im.save(b, 'JPEG', quality=62, optimize=True, progressive=True)
         img[k].append('data:image/jpeg;base64,' + base64.b64encode(b.getvalue()).decode())
 # --- Comparativo: se lee tal cual del Excel del comité (comparativo.xlsx) ---
+# Las tarjetas toman sus datos de aquí, y el botón MIRA MÁS DETALLES descarga este mismo archivo.
+import shutil
+EXCEL = 'Comparativo-graduacion-2027.xlsx'
+shutil.copyfile(aqui / 'comparativo.xlsx', aqui.parent / 'votacion-graduacion' / EXCEL)
 import openpyxl
 ws = openpyxl.load_workbook(aqui / 'comparativo.xlsx', data_only=True).active
 COLS = {'B': 'swissotel', 'C': 'laguardia', 'D': 'candelaria'}
@@ -60,11 +64,9 @@ etiquetas = [f[0] for s in det['secciones'] for f in s['filas']]
 for requerida in ('Adulto con impuestos', 'Niño con impuestos', 'Adulto, sin impuestos', 'Impuestos que se suman',
                   'Duración', 'Menú', 'Barra libre', 'DJ'):
     assert any(e.startswith(requerida) for e in etiquetas), f'Falta en el Excel la fila que usan las tarjetas: {requerida}'
-vv = json.loads((aqui / 'villavieja.json').read_text(encoding='utf-8'))['datos']
 det_js = json.dumps(det, ensure_ascii=False).replace('<', '\\u003c')
-vv_js = json.dumps(vv, ensure_ascii=False).replace('<', '\\u003c')
 print('Excel:', len(det['secciones']), 'secciones,', len(etiquetas), 'filas')
-html = (aqui / 'plantilla.html').read_text(encoding='utf-8').replace('__IMAGES__', json.dumps(img)).replace('__DETALLE__', det_js).replace('__VILLAVIEJA__', vv_js)
+html = (aqui / 'plantilla.html').read_text(encoding='utf-8').replace('__IMAGES__', json.dumps(img)).replace('__DETALLE__', det_js).replace('__EXCEL__', EXCEL)
 out = aqui.parent / 'votacion-graduacion' / 'index.html'
 out.write_text(html, encoding='utf-8')
 print(out, round(len(html) / 1024), 'KB')

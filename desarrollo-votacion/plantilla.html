@@ -32,8 +32,8 @@ p{margin:0}
 .btn:disabled,.vote:disabled{opacity:.5;cursor:not-allowed}
 .card.mine .vote:disabled{opacity:1;cursor:default}
 .link{background:none;border:0;color:var(--mute);text-decoration:underline;cursor:pointer;font-size:14px;padding:0}
-.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:26px}
-@media(max-width:1180px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:26px}
+@media(max-width:900px){.cards{grid-template-columns:minmax(0,1fr)}}
 .card{border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
 .card.mine{outline:3px solid var(--gold);outline-offset:-1px}
 .card.pick{outline:3px dashed var(--gold);outline-offset:-1px}
@@ -64,6 +64,9 @@ td ul{margin:0;padding-left:18px}
 .st-n,.st-n i{color:var(--err)}
 .st-u{color:var(--mute);font-style:italic}
 .st-u i{font-style:normal;display:inline-block;width:1.2em;text-align:center;border-radius:50%;background:var(--soft);border:1px solid var(--line);font-size:12px;line-height:1.2em}
+.more{text-align:center;max-width:720px}
+.btn.big{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-size:18px;letter-spacing:.04em;padding:14px 32px;min-height:52px}
+.more .msg{margin-top:12px}
 .xt{font-weight:700;font-size:17px}
 .xhead{margin-bottom:10px}
 .legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;margin-bottom:10px;align-items:center}
@@ -120,7 +123,7 @@ body.lbopen{overflow:hidden}
  <div class="wrap top">
   <div>
    <h1>¿Dónde celebramos la graduación 2027?</h1>
-   <p class="lede">Cuatro propuestas con el mismo formato, en orden aleatorio cada vez que abres la página. Un voto por familia; puedes cambiarlo mientras la votación esté abierta.</p>
+   <p class="lede">Tres propuestas con el mismo formato, en orden aleatorio cada vez que abres la página. Un voto por familia; puedes cambiarlo mientras la votación esté abierta.</p>
   </div>
   <div class="ballot">
    <form id="login" novalidate>
@@ -139,20 +142,8 @@ body.lbopen{overflow:hidden}
 
 <main>
  <section class="band" style="padding-top:0"><div class="wrap"><div class="cards" id="cards"></div></div></section>
- <section class="band" style="padding-top:8px"><div class="wrap"><h2>Comparación punto por punto</h2>
-   <div class="xhead"><p class="xt" id="xt"></p><p class="msg" id="xs"></p><p class="msg" id="xtasas"></p></div>
-   <div class="legend"><span class="msg" id="xley"></span><span class="la"><button type="button" class="link" id="openall">Abrir todo</button> · <button type="button" class="link" id="closeall">Cerrar todo</button></span></div>
-   <div class="scroll"><table id="cmp"></table></div>
-   <p class="msg" id="xnota"></p>
-   <p class="msg">Fuente: comparativo del comité (archivo Excel), tal como fue entregado. Villavieja no está incluida en ese comparativo; sus datos están en su tarjeta.</p></div></section>
+ <section class="band" style="padding-top:0"><div class="wrap more"><a class="btn pri big" href="__EXCEL__" download>MIRA MÁS DETALLES</a><p class="msg">Descarga el comparativo completo de las 3 opciones en Excel: comida, licores, decoración, sonido, animación, coordinación, cortesías y forma de pago.</p></div></section>
  <section class="band" style="padding-top:8px"><div class="wrap"><h2>Resultados</h2><div id="results"><div class="locked">Los resultados se muestran cuando tu familia haya votado, para que nadie vote influido por la tendencia.</div></div></div></section>
- <section class="band" style="padding-top:8px;border-top:1px solid var(--line)">
-  <div class="wrap notes">
-   <div><h3>Cómo se compara</h3><p>El precio grande es el valor final por adulto con impuestos y servicio incluidos, calculado con lo que dice cada propuesta. Debajo está el valor tal como lo cotizó el proveedor.</p></div>
-   <div><h3>Orden y formato</h3><p>Las tarjetas y columnas se mezclan al azar en cada visita. Cada opción muestra 7 fotos distintas y los mismos campos. Ninguna foto se repite entre opciones.</p></div>
-   <div><h3>Un voto por familia</h3><p>El voto queda asociado al nombre del estudiante y al correo con que se votó. Solo ese correo puede cambiarlo; votar de nuevo reemplaza el voto anterior, nunca se suma.</p></div>
-  </div>
- </section>
 </main>
 
 <div class="confirm" id="confirm" hidden role="dialog" aria-live="polite"><div class="in"><p id="cq"></p><div class="acts"><button class="btn" type="button" id="cno">Cancelar</button><button class="btn pri" type="button" id="cyes">Confirmar voto</button></div></div></div>
@@ -171,14 +162,12 @@ const C=[
  {id:'candelaria',name:'Club Rancho San Francisco',sub:'Plaza La Unión y L del Estribo (carpas)',addr:'Vía a Tanda Km 1.3, Miravalle · Cumbayá, Quito',img:'lc'},
  {id:'swissotel',name:'Swissotel Quito',sub:'Paquete Diamond · Carla Reyes Event Planner',addr:'Av. 12 de Octubre 1820 y Luis Cordero · La Floresta, Quito',img:'sw',
   photoNote:'Fotos de eventos de Carla Reyes, tomadas de su propuesta; no necesariamente de esta sede.'},
- {id:'laguardia',name:'Quinta Laguardia',sub:'Paquete Diamond · Carla Reyes Event Planner',addr:'Calle Antonio Arias s/n y Arcesio Duque · Puembo, Quito',img:'lg'},
- {id:'villavieja',name:'Villavieja',sub:'Hacienda y Gran Salón · salón, foyer, terraza y jardín',addr:'Río Solanga E38-N1 y Juan Prócel · El Condado, Quito',img:'vv'}
+ {id:'laguardia',name:'Quinta Laguardia',sub:'Paquete Diamond · Carla Reyes Event Planner',addr:'Calle Antonio Arias s/n y Arcesio Duque · Puembo, Quito',img:'lg'}
 ];
 // Única fuente de datos: el comparativo (desarrollo-votacion/comparativo.json).
 // Las tarjetas y la tabla leen de aquí, así nunca se contradicen.
 const DET = __DETALLE__;
-const VV = __VILLAVIEJA__; // Villavieja no está en el Excel: datos de su propia propuesta, solo para su tarjeta
-const cell=(label,id)=>{if(id==='villavieja')return VV[label]||['u','No especifica'];for(const s of DET.secciones)for(const r of s.filas)if(r[0].startsWith(label))return r[1][id];return ['u','No especifica']};
+const cell=(label,id)=>{for(const s of DET.secciones)for(const r of s.filas)if(r[0].startsWith(label))return r[1][id];return ['u','No especifica']};
 const txt=(label,id)=>cell(label,id)[1];
 const $=id=>document.getElementById(id);
 const money=n=>'$'+n.toFixed(2).replace('.',',');
@@ -219,17 +208,6 @@ function cards(){
 }
 const ICON={y:'✓',n:'✗',u:'',i:''};
 const mark=([st,t])=>{const g=/^[✓✗]/.test(t)?t[0]:ICON[st],r=/^[✓✗]/.test(t)?t.slice(1).trim():t;return `<span class="st st-${st}">${g?`<i aria-hidden="true">${g}</i>`:''}${esc(r)}</span>`};
-const XCOLS=()=>order.filter(c=>c.id!=='villavieja');
-const abiertas=new Set(DET.secciones.map((s,k)=>s.abierta?k:-1).filter(k=>k>=0));
-function table(){
- const cols=XCOLS();
- const head=`<thead><tr><th scope="col"><span class="sr">Concepto</span></th>${cols.map(c=>`<th scope="col">${esc(c.name)}</th>`).join('')}</tr></thead>`;
- const body=DET.secciones.map((sec,k)=>{const op=abiertas.has(k);
-  return `<tbody><tr class="sec-h"><th colspan="${cols.length+1}"><button type="button" data-sec="${k}" aria-expanded="${op}"><span>${op?'−':'+'}</span>${esc(sec.titulo)} <small>${sec.filas.length} ${sec.filas.length==1?'punto':'puntos'}</small></button></th></tr>`+
-  (op?sec.filas.map(([l,v])=>`<tr><th scope="row">${esc(l)}</th>${cols.map(c=>`<td data-l="${esc(c.name)}">${mark(v[c.id])}</td>`).join('')}</tr>`).join(''):'')+`</tbody>`}).join('');
- $('cmp').innerHTML=head+body;
-}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-sec]');if(!b)return;const k=+b.dataset.sec;abiertas.has(k)?abiertas.delete(k):abiertas.add(k);table()});
 function results(){
  const r=st.res;
  if(!st.mine||!r){$('results').innerHTML='<div class="locked">Los resultados se muestran cuando tu familia haya votado, para que nadie vote influido por la tendencia.</div>';return}
@@ -311,10 +289,7 @@ document.addEventListener('keydown',e=>{if(!lb.c)return;if(e.key==='Escape')clos
 let sx=null;$('lbs').addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
 $('lbs').addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)step(dx<0?1:-1);sx=null});
 
-$('openall').addEventListener('click',()=>{DET.secciones.forEach((_,k)=>abiertas.add(k));table()});
-$('closeall').addEventListener('click',()=>{abiertas.clear();table()});
-$('xt').textContent=DET.titulo;$('xs').textContent=DET.subtitulo;$('xtasas').textContent=DET.tasas.join(' · ');$('xley').textContent=DET.leyenda;$('xnota').textContent=DET.nota;
-table();render();
+render();
 try{const v=JSON.parse(localStorage.getItem('votante')||'null');if(v){$('est').value=v.est;$('mail').value=v.mail;$('login').requestSubmit()}}catch(_){}
 </script>
 </body>
