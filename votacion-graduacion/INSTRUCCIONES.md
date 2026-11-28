@@ -8,6 +8,7 @@ Sube **toda esta carpeta** a tu servidor tal como está. El servidor necesita PH
 | `votar.php` | Recibe los votos y los guarda. |
 | `resultados.php` | Tu página de organizador: conteo, lista de votos y descarga para Excel o Google Sheets. |
 | `config.php` | Tu clave y la opción para abrir o cerrar la votación. |
+| `fotos/` | Fotos en alta resolución para el carrusel. Si falta, el carrusel muestra las fotos pequeñas. |
 | `datos/` | Aquí se guardan los votos. Está protegida para que nadie la abra desde el navegador. |
 
 ## Antes de subir (1 minuto)
