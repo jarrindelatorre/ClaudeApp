@@ -45,6 +45,7 @@ p{margin:0}
 .pnote{font-size:13px;color:var(--mute);padding:2px 10px 0}
 .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:12px;flex:1}
 .where,.base{font-size:14px;color:var(--mute)}
+.addr{font-size:15px;font-weight:500;margin-top:4px}
 .price b{font-size:36px;letter-spacing:-.02em;white-space:nowrap}
 .price span{font-size:14px;color:var(--mute);margin-left:6px}
 .facts{list-style:none;padding:0;margin:0;display:grid;gap:6px;font-size:15px}
@@ -117,7 +118,7 @@ const API = 'votar.php'; // debe estar en la misma carpeta que esta página
 const IMG = __IMAGES__;
 
 const C=[
- {id:'candelaria',name:'Club Rancho San Francisco',sub:'Salón La Candelaria · Km 1.3 Vía a Tanda',img:'lc',
+ {id:'candelaria',name:'Club Rancho San Francisco',sub:'Salón La Candelaria',addr:'Vía a Tanda Km 1.3, Miravalle · Cumbayá, Quito',img:'lc',
   adult:118.75,child:null,baseTxt:'Cotizado: $95,00 + 25% (impuestos y servicio)',
   hours:'8 horas',menu:'4 tiempos + bocaditos de bienvenida + locro al final',
   drinks:'Cóctel de bienvenida, 1 copa de vino, bebidas soft, cafetería. Descorche ilimitado (licor propio)',
@@ -127,7 +128,7 @@ const C=[
   excl:['Audiovisuales y pantallas LED','DJ y orquestas','Producción del evento','Invitados después de la cena: $20 c/u'],
   pay:'10% para reservar; total 15 días antes. Diners, cheque o transferencia',
   contact:'Natali Rivas · 095 876 8823'},
- {id:'swissotel',name:'Swissotel Quito',sub:'Paquete Diamond · Carla Reyes Event Planner',img:'al',
+ {id:'swissotel',name:'Swissotel Quito',sub:'Paquete Diamond · Carla Reyes Event Planner',addr:'Av. 12 de Octubre 1820 y Luis Cordero · La Floresta, Quito',img:'al',
   photoNote:'Fotos del portafolio de la organizadora; la propuesta no indica en qué sede se tomaron.',
   adult:119.60,child:71.30,baseTxt:'Cotizado: $104,00 + IVA 15% (servicio 10% ya incluido)',
   hours:'8 horas + 1 hora de cóctel',menu:'3 tiempos (entrada, plato fuerte, postre) + panes de temporada',
@@ -138,7 +139,7 @@ const C=[
   excl:['La propuesta no detalla exclusiones'],
   pay:'6 cuotas; factura individual por familia',
   contact:'Carla Reyes · 099 258 1706'},
- {id:'laguardia',name:'Quinta Laguardia',sub:'Paquete Diamond · Carla Reyes Event Planner',img:'al',rot:1,
+ {id:'laguardia',name:'Quinta Laguardia',sub:'Paquete Diamond · Carla Reyes Event Planner',addr:'Puembo, Quito · dirección exacta por confirmar',img:'al',rot:1,
   photoNote:'Fotos del portafolio de la organizadora; la propuesta no indica en qué sede se tomaron.',
   adult:131.10,child:85.10,baseTxt:'Cotizado: $114,00 + IVA 15% (servicio 10% ya incluido)',
   hours:'8 horas + 1 hora de cóctel',menu:'4 tiempos (entrada, sorbet, plato fuerte, postre) + locro de medianoche',
@@ -149,7 +150,7 @@ const C=[
   excl:['La propuesta no detalla exclusiones'],
   pay:'6 cuotas; factura individual por familia',
   contact:'Carla Reyes · 099 258 1706'},
- {id:'villavieja',name:'Villavieja',sub:'Gran salón, foyer, terraza y jardín',img:'vv',
+ {id:'villavieja',name:'Villavieja',sub:'Hacienda y Gran Salón · salón, foyer, terraza y jardín',addr:'Río Solanga E38-N1 y Juan Prócel · El Condado, Quito',img:'vv',
   adult:109.25,child:57.50,baseTxt:'Cotizado: $95,00 + IVA 15% (no cobran 10% de servicio). Niños de 2 a 8 años: $50 + IVA; menores de 2: cortesía',
   hours:'9 horas (17h00 a 02h00) + jardín para el cóctel de bienvenida',menu:'4 tiempos (entrada, sorbete, plato fuerte, postre) + bocado de sal, pan y locro de papa',
   drinks:'Cóctel de bienvenida, brindis con espumante, soft ilimitadas, café y aromáticas. Descorche de cortesía. Barra libre opcional',
@@ -184,7 +185,7 @@ function cards(){
   <div class="thumbs">${ps.map((src,i)=>`<button type="button" aria-pressed="${i==0}" data-i="${i}" aria-label="Foto ${i+1}"><img src="${src}" alt=""></button>`).join('')}</div>
   ${c.photoNote?`<p class="pnote">${esc(c.photoNote)}</p>`:''}
   <div class="body">
-   <div><h3>${esc(c.name)}</h3><p class="where">${esc(c.sub)}</p></div>
+   <div><h3>${esc(c.name)}</h3><p class="addr">${esc(c.addr)}</p><p class="where">${esc(c.sub)}</p></div>
    <div class="price"><b>${money(c.adult)}</b><span>por adulto, con impuestos</span></div>
    <p class="base">${c.child!=null?'Niño: '+money(c.child)+' con impuestos. ':''}${esc(c.baseTxt)}</p>
    <ul class="facts">
@@ -198,7 +199,7 @@ function cards(){
  </article>`}).join('');
 }
 function table(){
- const rows=[['Precio por adulto',c=>money(c.adult)],['Precio por niño',c=>c.child==null?'No indicado':money(c.child)],
+ const rows=[['Dirección',c=>c.addr],['Precio por adulto',c=>money(c.adult)],['Precio por niño',c=>c.child==null?'No indicado':money(c.child)],
   ['Valor cotizado',c=>c.baseTxt],['Duración',c=>c.hours],['Menú',c=>c.menu],['Bebidas',c=>c.drinks],['Música',c=>c.music],
   ['Decoración',c=>c.decor],['Otros servicios',c=>c.extras],['No incluye',c=>c.excl],['Forma de pago',c=>c.pay],['Contacto',c=>c.contact]];
  $('cmp').innerHTML=`<thead><tr><th></th>${order.map(c=>`<th scope="col">${esc(c.name)}</th>`).join('')}</tr></thead><tbody>${rows.map(([l,f])=>`<tr><th scope="row">${l}</th>${order.map(c=>`<td>${val(f(c))}</td>`).join('')}</tr>`).join('')}</tbody>`;
