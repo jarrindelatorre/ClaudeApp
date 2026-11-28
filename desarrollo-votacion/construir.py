@@ -6,8 +6,9 @@ aqui = pathlib.Path(__file__).parent
 img = {}
 for k in ('lc', 'sw', 'lg', 'vv'):
     img[k] = []
-    for n in range(1, 8):
-        im = Image.open(aqui / 'fotos' / f'{k}{n}.jpg').convert('RGB')
+    fotos = sorted((aqui / 'fotos').glob(f'{k}[0-9]*.jpg'), key=lambda f: int(f.stem[len(k):]))
+    for f in fotos:
+        im = Image.open(f).convert('RGB')
         im.thumbnail((680, 476))
         b = io.BytesIO(); im.save(b, 'JPEG', quality=62, optimize=True, progressive=True)
         img[k].append('data:image/jpeg;base64,' + base64.b64encode(b.getvalue()).decode())
