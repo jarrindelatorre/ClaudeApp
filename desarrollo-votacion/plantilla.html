@@ -60,10 +60,12 @@ tbody th{font-weight:600;color:var(--mute);font-size:14px;width:15%}
 td ul{margin:0;padding-left:18px}
 .st{display:inline}
 .st i{font-style:normal;font-weight:700;margin-right:6px}
-.st-y i{color:var(--ok)}
-.st-n i{color:var(--err)}
+.st-y,.st-y i{color:var(--ok)}
+.st-n,.st-n i{color:var(--err)}
 .st-u{color:var(--mute);font-style:italic}
 .st-u i{font-style:normal;display:inline-block;width:1.2em;text-align:center;border-radius:50%;background:var(--soft);border:1px solid var(--line);font-size:12px;line-height:1.2em}
+.xt{font-weight:700;font-size:17px}
+.xhead{margin-bottom:10px}
 .legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;margin-bottom:10px;align-items:center}
 .legend .la{margin-left:auto}
 .sec-h th{background:var(--soft);padding:0}
@@ -138,9 +140,11 @@ body.lbopen{overflow:hidden}
 <main>
  <section class="band" style="padding-top:0"><div class="wrap"><div class="cards" id="cards"></div></div></section>
  <section class="band" style="padding-top:8px"><div class="wrap"><h2>Comparación punto por punto</h2>
-   <div class="legend"><span class="st st-y"><i>✓</i>incluido</span><span class="st st-n"><i>✗</i>no incluido</span><span class="st st-u"><i>?</i>la proforma no lo menciona o está por confirmar: conviene preguntar</span><span class="la"><button type="button" class="link" id="openall">Abrir todo</button> · <button type="button" class="link" id="closeall">Cerrar todo</button></span></div>
+   <div class="xhead"><p class="xt" id="xt"></p><p class="msg" id="xs"></p><p class="msg" id="xtasas"></p></div>
+   <div class="legend"><span class="msg" id="xley"></span><span class="la"><button type="button" class="link" id="openall">Abrir todo</button> · <button type="button" class="link" id="closeall">Cerrar todo</button></span></div>
    <div class="scroll"><table id="cmp"></table></div>
-   <p class="msg">Datos tomados de la proforma de cada proveedor y de las consultas del comité. Todas las opciones se muestran con el mismo criterio: ✗ solo cuando la proforma lo excluye por escrito.</p></div></section>
+   <p class="msg" id="xnota"></p>
+   <p class="msg">Fuente: comparativo del comité (archivo Excel), tal como fue entregado. Villavieja no está incluida en ese comparativo; sus datos están en su tarjeta.</p></div></section>
  <section class="band" style="padding-top:8px"><div class="wrap"><h2>Resultados</h2><div id="results"><div class="locked">Los resultados se muestran cuando tu familia haya votado, para que nadie vote influido por la tendencia.</div></div></div></section>
  <section class="band" style="padding-top:8px;border-top:1px solid var(--line)">
   <div class="wrap notes">
@@ -173,7 +177,8 @@ const C=[
 // Única fuente de datos: el comparativo (desarrollo-votacion/comparativo.json).
 // Las tarjetas y la tabla leen de aquí, así nunca se contradicen.
 const DET = __DETALLE__;
-const cell=(label,id)=>{for(const s of DET.secciones)for(const r of s.filas)if(r[0]===label)return r[1][id];return ['u','No especifica']};
+const VV = __VILLAVIEJA__; // Villavieja no está en el Excel: datos de su propia propuesta, solo para su tarjeta
+const cell=(label,id)=>{if(id==='villavieja')return VV[label]||['u','No especifica'];for(const s of DET.secciones)for(const r of s.filas)if(r[0].startsWith(label))return r[1][id];return ['u','No especifica']};
 const txt=(label,id)=>cell(label,id)[1];
 const $=id=>document.getElementById(id);
 const money=n=>'$'+n.toFixed(2).replace('.',',');
@@ -212,14 +217,16 @@ function cards(){
   </div>
  </article>`}).join('');
 }
-const ICON={y:'✓',n:'✗',u:'?',i:''};
-const mark=([st,t])=>`<span class="st st-${st}">${ICON[st]?`<i aria-hidden="true">${ICON[st]}</i>`:''}${esc(t)}</span>`;
+const ICON={y:'✓',n:'✗',u:'',i:''};
+const mark=([st,t])=>{const g=/^[✓✗]/.test(t)?t[0]:ICON[st],r=/^[✓✗]/.test(t)?t.slice(1).trim():t;return `<span class="st st-${st}">${g?`<i aria-hidden="true">${g}</i>`:''}${esc(r)}</span>`};
+const XCOLS=()=>order.filter(c=>c.id!=='villavieja');
 const abiertas=new Set(DET.secciones.map((s,k)=>s.abierta?k:-1).filter(k=>k>=0));
 function table(){
- const head=`<thead><tr><th scope="col"><span class="sr">Concepto</span></th>${order.map(c=>`<th scope="col">${esc(c.name)}</th>`).join('')}</tr></thead>`;
+ const cols=XCOLS();
+ const head=`<thead><tr><th scope="col"><span class="sr">Concepto</span></th>${cols.map(c=>`<th scope="col">${esc(c.name)}</th>`).join('')}</tr></thead>`;
  const body=DET.secciones.map((sec,k)=>{const op=abiertas.has(k);
-  return `<tbody><tr class="sec-h"><th colspan="${order.length+1}"><button type="button" data-sec="${k}" aria-expanded="${op}"><span>${op?'−':'+'}</span>${esc(sec.titulo)} <small>${sec.filas.length} ${sec.filas.length==1?'punto':'puntos'}</small></button></th></tr>`+
-  (op?sec.filas.map(([l,v])=>`<tr><th scope="row">${esc(l)}</th>${order.map(c=>`<td data-l="${esc(c.name)}">${mark(v[c.id])}</td>`).join('')}</tr>`).join(''):'')+`</tbody>`}).join('');
+  return `<tbody><tr class="sec-h"><th colspan="${cols.length+1}"><button type="button" data-sec="${k}" aria-expanded="${op}"><span>${op?'−':'+'}</span>${esc(sec.titulo)} <small>${sec.filas.length} ${sec.filas.length==1?'punto':'puntos'}</small></button></th></tr>`+
+  (op?sec.filas.map(([l,v])=>`<tr><th scope="row">${esc(l)}</th>${cols.map(c=>`<td data-l="${esc(c.name)}">${mark(v[c.id])}</td>`).join('')}</tr>`).join(''):'')+`</tbody>`}).join('');
  $('cmp').innerHTML=head+body;
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sec]');if(!b)return;const k=+b.dataset.sec;abiertas.has(k)?abiertas.delete(k):abiertas.add(k);table()});
@@ -306,6 +313,7 @@ $('lbs').addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTo
 
 $('openall').addEventListener('click',()=>{DET.secciones.forEach((_,k)=>abiertas.add(k));table()});
 $('closeall').addEventListener('click',()=>{abiertas.clear();table()});
+$('xt').textContent=DET.titulo;$('xs').textContent=DET.subtitulo;$('xtasas').textContent=DET.tasas.join(' · ');$('xley').textContent=DET.leyenda;$('xnota').textContent=DET.nota;
 table();render();
 try{const v=JSON.parse(localStorage.getItem('votante')||'null');if(v){$('est').value=v.est;$('mail').value=v.mail;$('login').requestSubmit()}}catch(_){}
 </script>
