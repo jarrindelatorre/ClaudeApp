@@ -6,18 +6,15 @@ import html, pathlib, subprocess
 def dur(f):
     return round(float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',f])) - 0.005, 3)
 
-INTRO, ESC, CIERRE = 9.0, 13.0, 7.0
+INTRO, ESC, CIERRE = 9.0, 14.0, 7.0
 OPCIONES = [
-    dict(id='rancho', titulo='Club Rancho San Francisco', lugar='Miravalle · Cumbayá',
-         precio='$118,75', datos=['8 horas de evento', 'Menú de 4 tiempos', 'Discomóvil toda la noche'], nota=''),
+    dict(id='rancho', titulo='Club Rancho San Francisco', lugar='Plaza La Unión · Cumbayá',
+         precio='$118,75', datos=['10 horas de evento', 'Menú de 4 tiempos', 'Descorche ilimitado'], nota=''),
     dict(id='laguardia', titulo='Quinta Laguardia', lugar='Puembo · con Carla Reyes Event Planner',
-         precio='$131,10', datos=['8 horas + 1 hora de cóctel', 'Barra libre y DJ', 'Menú de 4 tiempos'],
-         nota='Fotos de eventos de Carla Reyes; no necesariamente de esta sede'),
+         precio='$131,10', datos=['8 horas + 1 hora de cóctel', 'Barra libre: 10 tipos de cócteles', 'DJ y menú de 4 tiempos'], nota=''),
     dict(id='swissotel', titulo='Swissotel Quito', lugar='La Floresta · con Carla Reyes Event Planner',
-         precio='$119,60', datos=['8 horas + 1 hora de cóctel', 'Barra libre y DJ', 'Menú de 3 tiempos'],
+         precio='$119,60', datos=['8 horas + 1 hora de cóctel', 'Barra libre: 10 tipos de cócteles', 'DJ y menú de 3 tiempos'],
          nota='Fotos de eventos de Carla Reyes; no necesariamente de esta sede'),
-    dict(id='villavieja', titulo='Villavieja', lugar='El Condado · hacienda y gran salón',
-         precio='$109,25', datos=['9 horas de evento', 'DJ toda la noche', 'Menú de 4 tiempos'], nota=''),
 ]
 TOTAL = INTRO + ESC * len(OPCIONES) + CIERRE
 e = html.escape
@@ -95,12 +92,12 @@ html,body{{width:1920px;height:1080px;overflow:hidden;background:var(--fondo)}}
 <div id="root" data-composition-id="main" data-start="0" data-duration="{TOTAL}" data-width="1920" data-height="1080">
   <section id="portada" class="clip" data-start="0" data-duration="{INTRO}" data-track-index="1">
     <img class="cover" src="assets/portada.png" alt="Alliance Academy International · Seniors 2027 · Seniors Party Locations">
-    <p class="sub">Conoce las <b>4 opciones</b> para la fiesta de graduación</p>
+    <p class="sub">Conoce las <b>3 opciones</b> para la fiesta de graduación</p>
   </section>
   {''.join(escenas)}
   <section id="cierre" class="clip" data-start="{tc}" data-duration="{CIERRE}" data-track-index="1">
     <img class="cover" src="assets/portada.png" alt="">
-    <p class="vota">Revisa los detalles y vota en</p>
+    <p class="vota">Mira más detalles y vota en</p>
     <p class="url">jarrindelatorre.com/aai</p>
     <p class="familia">Un voto por familia</p>
   </section>
@@ -133,7 +130,7 @@ tl.to("#portada .cover, #portada .sub", {{ opacity: 0, duration: 0.5, ease: "pow
   tl.fromTo(s + ".datos li", {{ opacity: 0, y: 16 }}, {{ opacity: 1, y: 0, duration: 0.45, stagger: 0.25, ease: "power2.out" }}, t0 + 2.0);
   if (document.querySelector(s + ".nota")) tl.fromTo(s + ".nota", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.4 }}, t0 + 1.0);
   tl.fromTo(s + ".marca", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.5 }}, t0 + 0.4);
-  tl.fromTo(s + ".precio", {{ scale: 1 }}, {{ scale: 1.06, duration: 0.35, yoyo: true, repeat: 1, ease: "power1.inOut", transformOrigin: "left center", immediateRender: false }}, t0 + 8.2);
+  tl.fromTo(s + ".precio", {{ scale: 1 }}, {{ scale: 1.06, duration: 0.35, yoyo: true, repeat: 1, ease: "power1.inOut", transformOrigin: "left center", immediateRender: false }}, t0 + 9.6);
   tl.to([s + ".marco", s + ".texto", s + ".nota", s + ".marca"].filter(q => document.querySelector(q)).join(", "), {{ opacity: 0, duration: 0.45, ease: "power1.in" }}, t0 + ESC - 0.5);
 }});
 // Cierre
