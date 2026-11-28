@@ -8,7 +8,8 @@ Sube **toda esta carpeta** a tu servidor tal como está. El servidor necesita PH
 | `votar.php` | Recibe los votos y los guarda. |
 | `resultados.php` | Tu página de organizador: conteo, lista de votos y descarga para Excel o Google Sheets. |
 | `config.php` | Tu clave y la opción para abrir o cerrar la votación. |
-| `Comparativo-graduacion-2027.xlsx` | El Excel que se descarga con el botón MIRA MÁS DETALLES. |
+| `Comparativo-graduacion-2027.xlsx` | El Excel con el comparativo de las 3 opciones. |
+| `descargar.php` | Entrega ese Excel como descarga al tocar MIRA MÁS DETALLES. |
 | `fotos/` | Fotos en alta resolución para el carrusel. Si falta, el carrusel muestra las fotos pequeñas. |
 | `datos/` | Aquí se guardan los votos. Está protegida para que nadie la abra desde el navegador. |
 
