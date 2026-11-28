@@ -58,6 +58,23 @@ th,td{padding:10px 14px;text-align:left;vertical-align:top;border-bottom:1px sol
 thead th{font-size:16px;background:var(--soft)}
 tbody th{font-weight:600;color:var(--mute);font-size:14px;width:15%}
 td ul{margin:0;padding-left:18px}
+.st{display:inline}
+.st i{font-style:normal;font-weight:700;margin-right:6px}
+.st-y i{color:var(--ok)}
+.st-n i{color:var(--err)}
+.st-u{color:var(--mute);font-style:italic}
+.st-u i{font-style:normal;display:inline-block;width:1.2em;text-align:center;border-radius:50%;background:var(--soft);border:1px solid var(--line);font-size:12px;line-height:1.2em}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;margin-bottom:10px;align-items:center}
+.legend .la{margin-left:auto}
+.sec-h th{background:var(--soft);padding:0}
+.sec-h button{all:unset;box-sizing:border-box;display:flex;gap:10px;align-items:center;width:100%;padding:12px 14px;cursor:pointer;font-weight:700;font-size:16px;color:var(--ink)}
+.sec-h button:focus-visible{outline:2px solid var(--gold)}
+.sec-h button span{display:inline-block;width:1.2em;text-align:center;color:var(--gold);font-size:20px;line-height:1}
+.sec-h small{font-weight:500;color:var(--mute);font-size:13px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+#cmp{table-layout:fixed;min-width:820px}
+@media(max-width:700px){#cmp{min-width:0;table-layout:auto}#cmp thead{display:none}#cmp tbody,#cmp tr,#cmp th,#cmp td{display:block;width:auto}#cmp tr:not(.sec-h){padding:10px 12px;border-bottom:1px solid var(--line)}#cmp th[scope=row]{padding:0 0 6px;border:0;font-size:15px;color:var(--ink)}#cmp td{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:10px;padding:5px 0;border:0;font-size:14px}#cmp td::before{content:attr(data-l);font-weight:600;color:var(--mute);font-size:13px}.legend .la{margin-left:0}}
+#cmp thead th:first-child{width:19%}
 .res{display:grid;gap:10px;max-width:760px}
 .row{display:grid;grid-template-columns:minmax(8em,15em) minmax(0,1fr) 5em;gap:12px;align-items:center}
 .bar{height:22px;background:var(--soft);border-radius:6px;overflow:hidden}
@@ -120,7 +137,10 @@ body.lbopen{overflow:hidden}
 
 <main>
  <section class="band" style="padding-top:0"><div class="wrap"><div class="cards" id="cards"></div></div></section>
- <section class="band" style="padding-top:8px"><div class="wrap"><h2>Comparación punto por punto</h2><div class="scroll"><table id="cmp"></table></div></div></section>
+ <section class="band" style="padding-top:8px"><div class="wrap"><h2>Comparación punto por punto</h2>
+   <div class="legend"><span class="st st-y"><i>✓</i>incluido</span><span class="st st-n"><i>✗</i>no incluido</span><span class="st st-u"><i>?</i>la proforma no lo menciona o está por confirmar: conviene preguntar</span><span class="la"><button type="button" class="link" id="openall">Abrir todo</button> · <button type="button" class="link" id="closeall">Cerrar todo</button></span></div>
+   <div class="scroll"><table id="cmp"></table></div>
+   <p class="msg">Datos tomados de la proforma de cada proveedor y de las consultas del comité. Todas las opciones se muestran con el mismo criterio: ✗ solo cuando la proforma lo excluye por escrito.</p></div></section>
  <section class="band" style="padding-top:8px"><div class="wrap"><h2>Resultados</h2><div id="results"><div class="locked">Los resultados se muestran cuando tu familia haya votado, para que nadie vote influido por la tendencia.</div></div></div></section>
  <section class="band" style="padding-top:8px;border-top:1px solid var(--line)">
   <div class="wrap notes">
@@ -144,48 +164,17 @@ const API = 'votar.php'; // debe estar en la misma carpeta que esta página
 const IMG = __IMAGES__;
 
 const C=[
- {id:'candelaria',name:'Club Rancho San Francisco',sub:'Salón La Candelaria',addr:'Vía a Tanda Km 1.3, Miravalle · Cumbayá, Quito',img:'lc',
-  adult:118.75,child:null,baseTxt:'Cotizado: $95,00 + 25% (impuestos y servicio)',
-  hours:'8 horas',menu:'4 tiempos + bocaditos de bienvenida + locro al final',
-  drinks:'Cóctel de bienvenida, 1 copa de vino, bebidas soft, cafetería. Descorche ilimitado (licor propio)',
-  music:'Discomóvil 8 horas',
-  decor:['Mesas y platos base a elección','Sillas Tiffany, centros de mesa','2 salas lounge, 6 mesas cocteleras','Bar premium'],
-  extras:['Paramédicos y ambulancia','320 parqueaderos, valet sin costo','Seguridad y cámaras','Camerino y salón de recibimiento','Degustación para 4'],
-  excl:['Audiovisuales y pantallas LED','DJ y orquestas','Producción del evento','Invitados después de la cena: $20 c/u'],
-  pay:'10% para reservar; total 15 días antes. Diners, cheque o transferencia',
-  contact:'Natali Rivas · 095 876 8823'},
+ {id:'candelaria',name:'Club Rancho San Francisco',sub:'Plaza La Unión y L del Estribo (carpas)',addr:'Vía a Tanda Km 1.3, Miravalle · Cumbayá, Quito',img:'lc'},
  {id:'swissotel',name:'Swissotel Quito',sub:'Paquete Diamond · Carla Reyes Event Planner',addr:'Av. 12 de Octubre 1820 y Luis Cordero · La Floresta, Quito',img:'sw',
-  photoNote:'Fotos de eventos de Carla Reyes, tomadas de su propuesta; no necesariamente de esta sede.',
-  adult:119.60,child:71.30,baseTxt:'Cotizado: $104,00 + IVA 15% (servicio 10% ya incluido)',
-  hours:'8 horas + 1 hora de cóctel',menu:'3 tiempos (entrada, plato fuerte, postre) + panes de temporada',
-  drinks:'Barra libre de 10 cócteles ilimitados, champán para el brindis, soft ilimitadas',
-  music:'DJ con cabina LED, sonido, efectos, láser, confeti',
-  decor:['Pasarela de cristal, pista y tarima','Paredes con velos suizos','Centros altos, mesas y sillas especiales','8 cocteleras, 2 lounges, 2 backstage de fotos','Alfombra roja e iluminación LED'],
-  extras:['Hora loca, cámara 360 y photobooth (1 h)','Invitaciones, maestro de ceremonias, coordinador','Coreógrafo para el vals','Video recuerdo, sesión de fotos, corsage, portarretrato','Degustación para 6'],
-  excl:['La propuesta no detalla exclusiones'],
-  pay:'6 cuotas; factura individual por familia',
-  contact:'Carla Reyes · 099 258 1706'},
- {id:'laguardia',name:'Quinta Laguardia',sub:'Paquete Diamond · Carla Reyes Event Planner',addr:'Puembo, Quito · dirección exacta por confirmar',img:'lg',
-  adult:131.10,child:85.10,baseTxt:'Cotizado: $114,00 + IVA 15% (servicio 10% ya incluido)',
-  hours:'8 horas + 1 hora de cóctel',menu:'4 tiempos (entrada, sorbet, plato fuerte, postre) + locro de medianoche',
-  drinks:'Barra libre de 10 cócteles ilimitados, champán para el brindis, soft ilimitadas',
-  music:'DJ con cabina LED, sonido, efectos, láser, confeti',
-  decor:['Pasarela de cristal, pista y tarima','Decoración floral para la pasarela','Centros altos, mesas y sillas especiales','8 cocteleras, 2 lounges, 2 backstage de fotos','Alfombra roja e iluminación LED'],
-  extras:['Hora loca, cámara 360 y photobooth (1 h)','Invitaciones, maestro de ceremonias, coordinador','Coreógrafo para el vals','Video recuerdo, sesión de fotos, corsage, portarretrato','Degustación para 6'],
-  excl:['La propuesta no detalla exclusiones'],
-  pay:'6 cuotas; factura individual por familia',
-  contact:'Carla Reyes · 099 258 1706'},
- {id:'villavieja',name:'Villavieja',sub:'Hacienda y Gran Salón · salón, foyer, terraza y jardín',addr:'Río Solanga E38-N1 y Juan Prócel · El Condado, Quito',img:'vv',
-  adult:109.25,child:57.50,baseTxt:'Cotizado: $95,00 + IVA 15% (no cobran 10% de servicio). Niños de 2 a 8 años: $50 + IVA; menores de 2: cortesía',
-  hours:'9 horas (17h00 a 02h00) + jardín para el cóctel de bienvenida',menu:'4 tiempos (entrada, sorbete, plato fuerte, postre) + bocado de sal, pan y locro de papa',
-  drinks:'Cóctel de bienvenida, brindis con espumante, soft ilimitadas, café y aromáticas. Descorche de cortesía. Barra libre opcional',
-  music:'DJ durante todo el evento',
-  decor:['Mesas imperiales para graduados con guirnaldas de flores','Mesas de cristal o redondas, sillas Tiffany vestidas','Centros de mesa altos a elección','Tarima decorada y pasarela','Techo de tul con luces, iluminación LED','Lounges y cocteleras en terraza, backing de fotos'],
-  extras:['Maestro de ceremonias, 2 personajes, hora loca con cotillón','Pantalla 3 x 3 m, proyector y pódium','Asesor personalizado, jefe de operaciones, ensayo previo','Seguridad; parqueadero 30 + 120 autos','Planta eléctrica y cisterna de emergencia','1 invitado de fiesta gratis por graduado (desde 23h00)','Un solo evento por fecha','Degustación para 6, menús especiales'],
-  excl:['Barra libre: desde $14 + IVA por persona ($16,10)','Invitados de fiesta adicionales: $25 + IVA c/u ($28,75)'],
-  pay:'La propuesta no detalla forma de pago. Tarifas sujetas a negociación',
-  contact:'099 822 8648 · @villavieja_eventos'}
+  photoNote:'Fotos de eventos de Carla Reyes, tomadas de su propuesta; no necesariamente de esta sede.'},
+ {id:'laguardia',name:'Quinta Laguardia',sub:'Paquete Diamond · Carla Reyes Event Planner',addr:'Calle Antonio Arias s/n y Arcesio Duque · Puembo, Quito',img:'lg'},
+ {id:'villavieja',name:'Villavieja',sub:'Hacienda y Gran Salón · salón, foyer, terraza y jardín',addr:'Río Solanga E38-N1 y Juan Prócel · El Condado, Quito',img:'vv'}
 ];
+// Única fuente de datos: el comparativo (desarrollo-votacion/comparativo.json).
+// Las tarjetas y la tabla leen de aquí, así nunca se contradicen.
+const DET = __DETALLE__;
+const cell=(label,id)=>{for(const s of DET.secciones)for(const r of s.filas)if(r[0]===label)return r[1][id];return ['u','No especifica']};
+const txt=(label,id)=>cell(label,id)[1];
 const $=id=>document.getElementById(id);
 const money=n=>'$'+n.toFixed(2).replace('.',',');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -211,24 +200,29 @@ function cards(){
   ${c.photoNote?`<p class="pnote">${esc(c.photoNote)}</p>`:''}
   <div class="body">
    <div><h3>${esc(c.name)}</h3><p class="addr">${esc(c.addr)}</p><p class="where">${esc(c.sub)}</p></div>
-   <div class="price"><b>${money(c.adult)}</b><span>por adulto, con impuestos</span></div>
-   <p class="base">${c.child!=null?'Niño: '+money(c.child)+' con impuestos. ':''}${esc(c.baseTxt)}</p>
+   <div class="price"><b>${esc(txt('Adulto con impuestos',c.id))}</b><span>por adulto, con impuestos</span></div>
+   <p class="base">${cell('Niño con impuestos',c.id)[0]!=='u'?'Niño: '+esc(txt('Niño con impuestos',c.id))+' con impuestos. ':''}Cotizado: ${esc(txt('Adulto, sin impuestos',c.id))} + ${esc(txt('Impuestos que se suman',c.id))}</p>
    <ul class="facts">
-    <li><span>Duración</span><span>${val(c.hours)}</span></li>
-    <li><span>Menú</span><span>${val(c.menu)}</span></li>
-    <li><span>Bebidas</span><span>${val(c.drinks)}</span></li>
-    <li><span>Música</span><span>${val(c.music)}</span></li>
+    <li><span>Duración</span><span>${esc(txt('Duración',c.id))}</span></li>
+    <li><span>Menú</span><span>${esc(txt('Menú',c.id).split(':')[0])}</span></li>
+    <li><span>Barra libre</span><span>${mark(cell('Barra libre',c.id))}</span></li>
+    <li><span>DJ</span><span>${mark(cell('DJ',c.id))}</span></li>
    </ul>
    <button class="vote" type="button" data-vote="${c.id}"${locked?' disabled':''}>${st.mine===c.id?(st.editing?'Tu voto actual':'Tu voto ✓'):(st.mine&&st.editing?'Cambiar a esta opción':'Votar por esta opción')}</button>
   </div>
  </article>`}).join('');
 }
+const ICON={y:'✓',n:'✗',u:'?',i:''};
+const mark=([st,t])=>`<span class="st st-${st}">${ICON[st]?`<i aria-hidden="true">${ICON[st]}</i>`:''}${esc(t)}</span>`;
+const abiertas=new Set(DET.secciones.map((s,k)=>s.abierta?k:-1).filter(k=>k>=0));
 function table(){
- const rows=[['Dirección',c=>c.addr],['Precio por adulto',c=>money(c.adult)],['Precio por niño',c=>c.child==null?'No indicado':money(c.child)],
-  ['Valor cotizado',c=>c.baseTxt],['Duración',c=>c.hours],['Menú',c=>c.menu],['Bebidas',c=>c.drinks],['Música',c=>c.music],
-  ['Decoración',c=>c.decor],['Otros servicios',c=>c.extras],['No incluye',c=>c.excl],['Forma de pago',c=>c.pay],['Contacto',c=>c.contact]];
- $('cmp').innerHTML=`<thead><tr><th></th>${order.map(c=>`<th scope="col">${esc(c.name)}</th>`).join('')}</tr></thead><tbody>${rows.map(([l,f])=>`<tr><th scope="row">${l}</th>${order.map(c=>`<td>${val(f(c))}</td>`).join('')}</tr>`).join('')}</tbody>`;
+ const head=`<thead><tr><th scope="col"><span class="sr">Concepto</span></th>${order.map(c=>`<th scope="col">${esc(c.name)}</th>`).join('')}</tr></thead>`;
+ const body=DET.secciones.map((sec,k)=>{const op=abiertas.has(k);
+  return `<tbody><tr class="sec-h"><th colspan="${order.length+1}"><button type="button" data-sec="${k}" aria-expanded="${op}"><span>${op?'−':'+'}</span>${esc(sec.titulo)} <small>${sec.filas.length} ${sec.filas.length==1?'punto':'puntos'}</small></button></th></tr>`+
+  (op?sec.filas.map(([l,v])=>`<tr><th scope="row">${esc(l)}</th>${order.map(c=>`<td data-l="${esc(c.name)}">${mark(v[c.id])}</td>`).join('')}</tr>`).join(''):'')+`</tbody>`}).join('');
+ $('cmp').innerHTML=head+body;
 }
+document.addEventListener('click',e=>{const b=e.target.closest('[data-sec]');if(!b)return;const k=+b.dataset.sec;abiertas.has(k)?abiertas.delete(k):abiertas.add(k);table()});
 function results(){
  const r=st.res;
  if(!st.mine||!r){$('results').innerHTML='<div class="locked">Los resultados se muestran cuando tu familia haya votado, para que nadie vote influido por la tendencia.</div>';return}
@@ -310,6 +304,8 @@ document.addEventListener('keydown',e=>{if(!lb.c)return;if(e.key==='Escape')clos
 let sx=null;$('lbs').addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
 $('lbs').addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)step(dx<0?1:-1);sx=null});
 
+$('openall').addEventListener('click',()=>{DET.secciones.forEach((_,k)=>abiertas.add(k));table()});
+$('closeall').addEventListener('click',()=>{abiertas.clear();table()});
 table();render();
 try{const v=JSON.parse(localStorage.getItem('votante')||'null');if(v){$('est').value=v.est;$('mail').value=v.mail;$('login').requestSubmit()}}catch(_){}
 </script>

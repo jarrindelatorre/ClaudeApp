@@ -1,0 +1,1573 @@
+{
+ "_nota": "Columnas: swissotel, laguardia, candelaria (Rancho San Francisco), villavieja. Cada celda es [estado, texto]. Estado: y = incluido, n = no incluido (excluido por escrito), u = no especifica o por confirmar, i = dato. Fuente: Excel 'Comparativo 3 opciones graduación 2027' del organizador para Swissotel, Quinta Laguardia y Rancho; propuesta 'Paquete de graduación VV 2027-2028' para Villavieja.",
+ "secciones": [
+  {
+   "titulo": "Precio por persona",
+   "abierta": true,
+   "filas": [
+    [
+     "Adulto, sin impuestos",
+     {
+      "swissotel": [
+       "i",
+       "$104,00"
+      ],
+      "laguardia": [
+       "i",
+       "$114,00"
+      ],
+      "candelaria": [
+       "i",
+       "$95,00"
+      ],
+      "villavieja": [
+       "i",
+       "$95,00"
+      ]
+     }
+    ],
+    [
+     "Niño, sin impuestos",
+     {
+      "swissotel": [
+       "i",
+       "$62,00"
+      ],
+      "laguardia": [
+       "i",
+       "$74,00"
+      ],
+      "candelaria": [
+       "u",
+       "No especifica"
+      ],
+      "villavieja": [
+       "i",
+       "$50,00 (de 2 a 8 años); menores de 2: cortesía"
+      ]
+     }
+    ],
+    [
+     "Adulto con impuestos",
+     {
+      "swissotel": [
+       "i",
+       "$119,60"
+      ],
+      "laguardia": [
+       "i",
+       "$131,10"
+      ],
+      "candelaria": [
+       "i",
+       "$118,75"
+      ],
+      "villavieja": [
+       "i",
+       "$109,25"
+      ]
+     }
+    ],
+    [
+     "Niño con impuestos",
+     {
+      "swissotel": [
+       "i",
+       "$71,30"
+      ],
+      "laguardia": [
+       "i",
+       "$85,10"
+      ],
+      "candelaria": [
+       "u",
+       "No especifica"
+      ],
+      "villavieja": [
+       "i",
+       "$57,50"
+      ]
+     }
+    ],
+    [
+     "Impuestos que se suman",
+     {
+      "swissotel": [
+       "i",
+       "IVA 15% (10% de servicio ya incluido)"
+      ],
+      "laguardia": [
+       "i",
+       "IVA 15% (10% de servicio ya incluido)"
+      ],
+      "candelaria": [
+       "i",
+       "25%: IVA 15% y servicio 10%"
+      ],
+      "villavieja": [
+       "i",
+       "IVA 15% (no cobran 10% de servicio)"
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "titulo": "Datos generales",
+   "abierta": true,
+   "filas": [
+    [
+     "Lugar",
+     {
+      "swissotel": [
+       "i",
+       "Swissotel Quito, Av. 12 de Octubre 1820 y Luis Cordero"
+      ],
+      "laguardia": [
+       "i",
+       "Quinta Laguardia, Calle Antonio Arias s/n y Arcesio Duque, Puembo"
+      ],
+      "candelaria": [
+       "i",
+       "Plaza La Unión y L del Estribo, Club Rancho San Francisco (km 1.3 vía a Tanda)"
+      ],
+      "villavieja": [
+       "i",
+       "Hacienda y Gran Salón Villavieja, Río Solanga E38-N1 y Juan Prócel, El Condado"
+      ]
+     }
+    ],
+    [
+     "Proveedor",
+     {
+      "swissotel": [
+       "i",
+       "Carla Reyes Event Planner"
+      ],
+      "laguardia": [
+       "i",
+       "Carla Reyes Event Planner"
+      ],
+      "candelaria": [
+       "i",
+       "Club Rancho San Francisco"
+      ],
+      "villavieja": [
+       "i",
+       "Villavieja"
+      ]
+     }
+    ],
+    [
+     "Mínimo de personas",
+     {
+      "swissotel": [
+       "i",
+       "No tiene mínimo"
+      ],
+      "laguardia": [
+       "i",
+       "No tiene mínimo"
+      ],
+      "candelaria": [
+       "i",
+       "200 personas"
+      ],
+      "villavieja": [
+       "u",
+       "No especifica (capacidad: 200 personas por día)"
+      ]
+     }
+    ],
+    [
+     "Duración",
+     {
+      "swissotel": [
+       "i",
+       "8 horas + 1 hora de cóctel de bienvenida"
+      ],
+      "laguardia": [
+       "i",
+       "8 horas + 1 hora de cóctel de bienvenida"
+      ],
+      "candelaria": [
+       "i",
+       "10 horas de evento"
+      ],
+      "villavieja": [
+       "i",
+       "9 horas (17h00 a 02h00) + jardín para el cóctel de bienvenida (2 horas)"
+      ]
+     }
+    ],
+    [
+     "Montaje y desmontaje",
+     {
+      "swissotel": [
+       "y",
+       "Se encarga Carla Reyes"
+      ],
+      "laguardia": [
+       "y",
+       "Se encarga Carla Reyes"
+      ],
+      "candelaria": [
+       "y",
+       "2 días para montaje y 2 para desmontaje"
+      ],
+      "villavieja": [
+       "u",
+       "No especifica"
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "titulo": "Comida y bebidas",
+   "filas": [
+    [
+     "Bocaditos de bienvenida",
+     {
+      "swissotel": [
+       "n",
+       "No"
+      ],
+      "laguardia": [
+       "n",
+       "No"
+      ],
+      "candelaria": [
+       "y",
+       "Sí, para recibir a los invitados desde las 17h00"
+      ],
+      "villavieja": [
+       "y",
+       "Sí, un bocado de sal por persona"
+      ]
+     }
+    ],
+    [
+     "Cóctel de bienvenida",
+     {
+      "swissotel": [
+       "y",
+       "Sí"
+      ],
+      "laguardia": [
+       "y",
+       "Sí, en el lago"
+      ],
+      "candelaria": [
+       "y",
+       "Sí, a elección"
+      ],
+      "villavieja": [
+       "y",
+       "Sí, en el jardín"
+      ]
+     }
+    ],
+    [
+     "Menú",
+     {
+      "swissotel": [
+       "i",
+       "3 tiempos: entrada, plato fuerte y postre"
+      ],
+      "laguardia": [
+       "i",
+       "4 tiempos: entrada, sorbet, plato fuerte y postre (catering Laguardia)"
+      ],
+      "candelaria": [
+       "i",
+       "4 tiempos (sugerido): causa limeña; sorbete de limón y hierbabuena; lomo en salsa hoisin y oporto, salmón teriyaki, quinotto y vegetales; vacherin con helado de guanábana"
+      ],
+      "villavieja": [
+       "i",
+       "4 tiempos: entrada, sorbete, plato fuerte y postre. Menús vegetarianos o dietas especiales bajo pedido"
+      ]
+     }
+    ],
+    [
+     "Locro de medianoche",
+     {
+      "swissotel": [
+       "n",
+       "No incluido (opcional: $8,30 + impuestos)"
+      ],
+      "laguardia": [
+       "y",
+       "Sí"
+      ],
+      "candelaria": [
+       "y",
+       "Sí, locro del club al final del evento"
+      ],
+      "villavieja": [
+       "y",
+       "Sí, locro de papa"
+      ]
+     }
+    ],
+    [
+     "Bebidas soft",
+     {
+      "swissotel": [
+       "y",
+       "Sí, ilimitadas"
+      ],
+      "laguardia": [
+       "y",
+       "Sí, ilimitadas"
+      ],
+      "candelaria": [
+       "y",
+       "Sí (no dice si son ilimitadas)"
+      ],
+      "villavieja": [
+       "y",
+       "Sí, ilimitadas"
+      ]
+     }
+    ],
+    [
+     "Panes",
+     {
+      "swissotel": [
+       "y",
+       "Sí, bandeja de panes y mantequillas"
+      ],
+      "laguardia": [
+       "y",
+       "Sí, bandeja de panes y mantequillas"
+      ],
+      "candelaria": [
+       "u",
+       "No especifica"
+      ],
+      "villavieja": [
+       "y",
+       "Sí, servicio de pan"
+      ]
+     }
+    ],
+    [
+     "Degustación previa",
+     {
+      "swissotel": [
+       "y",
+       "Sí, para 6 personas"
+      ],
+      "laguardia": [
+       "y",
+       "Sí, para 6 personas"
+      ],
+      "candelaria": [
+       "y",
+       "Sí, para 4 personas"
+      ],
+      "villavieja": [
+       "y",
+       "Sí, para 6 personas"
+      ]
+     }
+    ],
+    [
+     "Bebidas calientes",
+     {
+      "swissotel": [
+       "y",
+       "Sí, estación de bebidas calientes"
+      ],
+      "laguardia": [
+       "y",
+       "Sí, estación de bebidas calientes"
+      ],
+      "candelaria": [
+       "y",
+       "Sí, cafetería permanente"
+      ],
+      "villavieja": [
+       "y",
+       "Sí, café y aromáticas con galletería"
+      ]
+     }
+    ],
+    [
+     "Vajilla, cubertería y cristalería",
+     {
+      "swissotel": [
+       "y",
+       "Sí"
+      ],
+      "laguardia": [
+       "y",
+       "Sí"
+      ],
+      "candelaria": [
+       "y",
+       "Sí, completa"
+      ],
+      "villavieja": [
+       "y",
+       "Sí, menaje necesario"
+      ]
+     }
+    ],
+    [
+     "Brindis con champán o espumante",
+     {
+      "swissotel": [
+       "y",
+       "Sí, champán"
+      ],
+      "laguardia": [
+       "y",
+       "Sí, champán"
+      ],
+      "candelaria": [
+       "u",
+       "No especifica (incluye una copa de vino por persona en la cena)"
+      ],
+      "villavieja": [
+       "y",
+       "Sí, copa de espumante"
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "titulo": "Licores y barra",
+   "filas": [
+    [
+     "Barra libre",
+     {
+      "swissotel": [
+       "y",
+       "Sí: 10 cócteles ilimitados (ron, tequila, gin-tonic, vodka)"
+      ],
+      "laguardia": [
+       "y",
+       "Sí: 10 cócteles ilimitados (ron, tequila, gin-tonic, vodka)"
+      ],
+      "candelaria": [
+       "n",
+       "No incluye; descorche ilimitado"
+      ],
+      "villavieja": [
+       "n",
+       "No incluye; opcional desde $14 + IVA por persona. Descorche de cortesía"
+      ]
+     }
+    ],
+    [
+     "Bartenders",
+     {
+      "swissotel": [
+       "y",
+       "Sí, profesionales"
+      ],
+      "laguardia": [
+       "y",
+       "Sí, profesionales"
+      ],
+      "candelaria": [
+       "y",
+       "Sí, para despacho de licores"
+      ],
+      "villavieja": [
+       "u",
+       "No especifica"
+      ]
+     }
+    ],
+    [
+     "Bares",
+     {
+      "swissotel": [
+       "y",
+       "Sí, decorativos a elección"
+      ],
+      "laguardia": [
+       "y",
+       "Sí, decorativos a elección"
+      ],
+      "candelaria": [
+       "y",
+       "Sí, 2 bares para despacho de licores"
+      ],
+      "villavieja": [
+       "u",
+       "No especifica"
+      ]
+     }
+    ],
+    [
+     "Show de bartendería y cócteles frozen",
+     {
+      "swissotel": [
+       "y",
+       "Sí"
+      ],
+      "laguardia": [
+       "y",
+       "Sí"
+      ],
+      "candelaria": [
+       "u",
+       "No especifica"
+      ],
+      "villavieja": [
+       "u",
+       "No especifica"
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "titulo": "Personal y servicios",
+   "filas": [
+    [
+     "Meseros",
+     {
+      "swissotel": [
+       "y",
+       "Sí, uno por cada 10 invitados"
+      ],
+      "laguardia": [
+       "y",
+       "Sí, uno por cada 10 invitados"
+      ],
+      "candelaria": [
+       "y",
+       "Sí, uno por cada 10 invitados"
+      ],
+      "villavieja": [
+       "y",
+       "Sí, durante todo el evento"
+      ]
+     }
+    ],
+    [
+     "Capitán y jefe de operaciones",
+     {
+      "swissotel": [
+       "y",
+       "Sí, capitán del evento"
+      ],
+      "laguardia": [
+       "y",
+       "Sí, capitán del evento"
+      ],
+      "candelaria": [
+       "y",
+       "Sí, capitán del evento"
+      ],
+      "villavieja": [
+       "y",
+       "Sí, capitán de servicio y jefe de operaciones"
+      ]
+     }
+    ],
+    [
+     "Paramédicos y ambulancia",
+     {
+      "swissotel": [
+       "u",
+       "No especifica"
+      ],
+      "laguardia": [
+       "u",
+       "No especifica"
+      ],
+      "candelaria": [
+       "y",
+       "Sí"
+      ],
+      "villavieja": [
+       "u",
+       "No especifica"
+      ]
+     }
+    ],
+    [
+     "Limpieza",
+     {
+      "swissotel": [
+       "y",
+       "Sí, antes, durante y después"
+      ],
+      "laguardia": [
+       "y",
+       "Sí, antes, durante y después"
+      ],
+      "candelaria": [
+       "y",
+       "Sí, antes, durante y después"
+      ],
+      "villavieja": [
+       "y",
+       "Sí, aseo de baños (valet toilet)"
+      ]
+     }
+    ],
+    [
+     "Vestier",
+     {
+      "swissotel": [
+       "u",
+       "Por confirmar"
+      ],
+      "laguardia": [
+       "u",
+       "Por confirmar"
+      ],
+      "candelaria": [
+       "y",
+       "Sí, en el salón La Candelaria"
+      ],
+      "villavieja": [
+       "u",
+       "No especifica (tiene ropero para pertenencias)"
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "titulo": "Espacios",
+   "filas": [
+    [
+     "Espacios del evento",
+     {
+      "swissotel": [
+       "i",
+       "Salón del hotel; no necesita carpas ni salones adicionales"
+      ],
+      "laguardia": [
+       "i",
+       "Salón de la quinta; no necesita carpas ni salones adicionales"
+      ],
+      "candelaria": [
+       "i",
+       "Carpas decoradas con tules, techo transparente e iluminación en Plaza La Unión y L del Estribo; salones La Silla, La Candelaria (vestier), La Herradura (bandas) y salones para fotos y desayuno"
+      ],
+      "villavieja": [
+       "i",
+       "Gran salón, foyer, terraza y jardín"
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "titulo": "Seguridad y parqueadero",
+   "filas": [
+    [
+     "Seguridad",
+     {
+      "swissotel": [
+       "y",
+       "Sí, del hotel"
+      ],
+      "laguardia": [
+       "y",
+       "Sí, privada (8 personas)"
+      ],
+      "candelaria": [
+       "y",
+       "Sí, interna y externa, personal entrenado en eventos juveniles, cámaras y circuito cerrado"
+      ],
+      "villavieja": [
+       "y",
+       "Sí, en todos los espacios; vigilantes para vehículos; planta eléctrica y cisterna de emergencia"
+      ]
+     }
+    ],
+    [
+     "Parqueadero",
+     {
+      "swissotel": [
+       "y",
+       "Gratuito hasta llenar el aforo"
+      ],
+      "laguardia": [
+       "y",
+       "Sí, exclusivo para el evento"
+      ],
+      "candelaria": [
+       "y",
+       "Sí, sin costo: 200 plazas internas y 120 externas"
+      ],
+      "villavieja": [
+       "y",
+       "Sí: 30 autos internos y 120 en parqueadero auxiliar"
+      ]
+     }
+    ],
+    [
+     "Valet parking",
+     {
+      "swissotel": [
+       "u",
+       "No especifica"
+      ],
+      "laguardia": [
+       "u",
+       "No especifica"
+      ],
+      "candelaria": [
+       "y",
+       "Sí, sin costo"
+      ],
+      "villavieja": [
+       "u",
+       "No especifica"
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "titulo": "Floristería y decoración",
+   "filas": [
+    [
+     "Centros de mesa",
+     {
+      "swissotel": [
+       "y",
+       "Sí, altos, a elección"
+      ],
+      "laguardia": [
+       "y",
+       "Sí, altos, a elección"
+      ],
+      "candelaria": [
+       "y",
+       "Sí, altos y bajos, a elección"
+      ],
+      "villavieja": [
+       "y",
+       "Sí, altos, a elección"
+      ]
+     }
+    ],
+    [
+     "Mesa imperial de graduados con guirnalda",
+     {
+      "swissotel": [
+       "y",
+       "Sí"
+      ],
+      "laguardia": [
+       "y",
+       "Sí"
+      ],
+      "candelaria": [
+       "u",
+       "No especifica"
+      ],
+      "villavieja": [
+       "y",
+       "Sí, con guirnaldas de flores y sillas diferenciales"
+      ]
+     }
+    ],
+    [
+     "Pasarela",
+     {
+      "swissotel": [
+       "y",
+       "Sí, de cristal noche estrellada"
+      ],
+      "laguardia": [
+       "y",
+       "Sí, de cristal noche estrellada, con decoración floral"
+      ],
+      "candelaria": [
+       "u",
+       "No especifica"
+      ],
+      "villavieja": [
+       "y",
+       "Sí, removible de 1,20 x 4,80 m"
+      ]
+     }
+    ],
+    [
+     "Tarima y pista de baile",
+     {
+      "swissotel": [
+       "y",
+       "Sí"
+      ],
+      "laguardia": [
+       "y",
+       "Sí"
+      ],
+      "candelaria": [
+       "u",
+       "No especifica"
+      ],
+      "villavieja": [
+       "y",
+       "Tarima decorada de 4,80 x 3,60 m (pista no especificada)"
+      ]
+     }
+    ],
+    [
+     "Decoración de techo y paredes",
+     {
+      "swissotel": [
+       "y",
+       "Techo tipo hada sobre la pista con velos suizos; paredes con velos suizos"
+      ],
+      "laguardia": [
+       "y",
+       "Techo tipo hada sobre la pista con velos suizos; paredes con velos suizos"
+      ],
+      "candelaria": [
+       "y",
+       "Carpas decoradas con tules e iluminadas"
+      ],
+      "villavieja": [
+       "y",
+       "Techo de tul con luces en el salón"
+      ]
+     }
+    ],
+    [
+     "Iluminación",
+     {
+      "swissotel": [
+       "y",
+       "18 reflectores LED interiores y 6 exteriores"
+      ],
+      "laguardia": [
+       "y",
+       "18 reflectores LED interiores y 6 exteriores"
+      ],
+      "candelaria": [
+       "u",
+       "No especifica"
+      ],
+      "villavieja": [
+       "y",
+       "Reflectores LED en el salón"
+      ]
+     }
+    ],
+    [
+     "Mesas y sillas",
+     {
+      "swissotel": [
+       "y",
+       "Mesas especiales a elección (víboras, fraileras, redondas, doradas) y sillas especiales"
+      ],
+      "laguardia": [
+       "y",
+       "Mesas especiales a elección (víboras, fraileras, redondas, doradas) y sillas especiales"
+      ],
+      "candelaria": [
+       "y",
+       "Mesas redondas y rectangulares; sillas Tiffany"
+      ],
+      "villavieja": [
+       "y",
+       "Mesas de cristal o redondas vestidas; sillas Tiffany vestidas en color a elección"
+      ]
+     }
+    ],
+    [
+     "Servilletas, servilletero y plato base",
+     {
+      "swissotel": [
+       "y",
+       "Sí"
+      ],
+      "laguardia": [
+       "y",
+       "Sí"
+      ],
+      "candelaria": [
+       "y",
+       "Sí"
+      ],
+      "villavieja": [
+       "y",
+       "Sí"
+      ]
+     }
+    ],
+    [
+     "Foyer: cocteleras y lounges",
+     {
+      "swissotel": [
+       "y",
+       "8 cocteleras decoradas y 2 salas lounge"
+      ],
+      "laguardia": [
+       "y",
+       "8 cocteleras decoradas y 2 salas lounge"
+      ],
+      "candelaria": [
+       "y",
+       "8 cocteleras luxury y 2 salas lounge premium"
+      ],
+      "villavieja": [
+       "y",
+       "Cocteleras y salas lounge con flores en la terraza; calentadores de ambiente"
+      ]
+     }
+    ],
+    [
+     "Espacio para fotos",
+     {
+      "swissotel": [
+       "y",
+       "2 backstage para fotos, alfombra roja y 2 árboles gigantes en el ingreso"
+      ],
+      "laguardia": [
+       "y",
+       "2 backstage para fotos, alfombra roja y 2 árboles gigantes en el ingreso"
+      ],
+      "candelaria": [
+       "y",
+       "Salones para sesión fotográfica"
+      ],
+      "villavieja": [
+       "y",
+       "1 backing para fotos y spot fotográfico en el foyer"
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "titulo": "Sonido y efectos",
+   "filas": [
+    [
+     "DJ",
+     {
+      "swissotel": [
+       "y",
+       "Sí, DJ booth con marco LED sobre tarima"
+      ],
+      "laguardia": [
+       "y",
+       "Sí, DJ booth con marco LED sobre tarima"
+      ],
+      "candelaria": [
+       "n",
+       "No incluye"
+      ],
+      "villavieja": [
+       "y",
+       "Sí, durante todo el evento"
+      ]
+     }
+    ],
+    [
+     "Sonido",
+     {
+      "swissotel": [
+       "y",
+       "Sí, sonido aéreo"
+      ],
+      "laguardia": [
+       "y",
+       "Sí, sonido aéreo"
+      ],
+      "candelaria": [
+       "n",
+       "No incluye audiovisuales"
+      ],
+      "villavieja": [
+       "u",
+       "No especifica"
+      ]
+     }
+    ],
+    [
+     "Pantallas",
+     {
+      "swissotel": [
+       "y",
+       "2 pantallas LED de 6 m"
+      ],
+      "laguardia": [
+       "y",
+       "2 pantallas LED de 6 m"
+      ],
+      "candelaria": [
+       "n",
+       "No incluye pantallas LED"
+      ],
+      "villavieja": [
+       "y",
+       "Pantalla de 3 x 3 m con proyector y pódium"
+      ]
+     }
+    ],
+    [
+     "Orquesta",
+     {
+      "swissotel": [
+       "u",
+       "No especifica"
+      ],
+      "laguardia": [
+       "u",
+       "No especifica"
+      ],
+      "candelaria": [
+       "n",
+       "No incluye"
+      ],
+      "villavieja": [
+       "u",
+       "No especifica"
+      ]
+     }
+    ],
+    [
+     "Efectos: luces, láser, cabezas robóticas, confeti",
+     {
+      "swissotel": [
+       "y",
+       "Sí"
+      ],
+      "laguardia": [
+       "y",
+       "Sí"
+      ],
+      "candelaria": [
+       "n",
+       "No incluye"
+      ],
+      "villavieja": [
+       "u",
+       "No especifica"
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "titulo": "Animación",
+   "filas": [
+    [
+     "Hora loca",
+     {
+      "swissotel": [
+       "y",
+       "Sí, temática con 3 personajes"
+      ],
+      "laguardia": [
+       "y",
+       "Sí, temática con 3 personajes"
+      ],
+      "candelaria": [
+       "u",
+       "No especifica"
+      ],
+      "villavieja": [
+       "y",
+       "Sí, con cotillón"
+      ]
+     }
+    ],
+    [
+     "Personajes de bienvenida",
+     {
+      "swissotel": [
+       "y",
+       "Sí, 2 personajes venecianos"
+      ],
+      "laguardia": [
+       "y",
+       "Sí, 2 personajes venecianos"
+      ],
+      "candelaria": [
+       "u",
+       "No especifica"
+      ],
+      "villavieja": [
+       "y",
+       "Sí, 2 personajes a elección"
+      ]
+     }
+    ],
+    [
+     "Cámara 360 y photobooth (1 hora)",
+     {
+      "swissotel": [
+       "y",
+       "Sí"
+      ],
+      "laguardia": [
+       "y",
+       "Sí"
+      ],
+      "candelaria": [
+       "u",
+       "No especifica"
+      ],
+      "villavieja": [
+       "u",
+       "No especifica"
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "titulo": "Invitaciones y papelería",
+   "filas": [
+    [
+     "Invitaciones",
+     {
+      "swissotel": [
+       "y",
+       "Sí, tarjetería fina italiana a elección"
+      ],
+      "laguardia": [
+       "y",
+       "Sí, tarjetería fina italiana a elección"
+      ],
+      "candelaria": [
+       "u",
+       "No especifica"
+      ],
+      "villavieja": [
+       "u",
+       "No especifica"
+      ]
+     }
+    ],
+    [
+     "Números de mesa personalizados",
+     {
+      "swissotel": [
+       "y",
+       "Sí"
+      ],
+      "laguardia": [
+       "y",
+       "Sí"
+      ],
+      "candelaria": [
+       "u",
+       "No especifica"
+      ],
+      "villavieja": [
+       "y",
+       "Sí"
+      ]
+     }
+    ],
+    [
+     "Menú impreso personalizado",
+     {
+      "swissotel": [
+       "y",
+       "Sí, menuceros"
+      ],
+      "laguardia": [
+       "y",
+       "Sí, menuceros"
+      ],
+      "candelaria": [
+       "u",
+       "No especifica"
+      ],
+      "villavieja": [
+       "y",
+       "Sí, minuta personalizada"
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "titulo": "Coordinación",
+   "filas": [
+    [
+     "Event planner o asesor",
+     {
+      "swissotel": [
+       "y",
+       "Sí, acompañamiento integral y cronograma de actividades"
+      ],
+      "laguardia": [
+       "y",
+       "Sí, acompañamiento integral y cronograma de actividades"
+      ],
+      "candelaria": [
+       "n",
+       "No incluye producción del evento"
+      ],
+      "villavieja": [
+       "y",
+       "Sí, asesor personalizado y asesoramiento continuo"
+      ]
+     }
+    ],
+    [
+     "Maestro de ceremonias",
+     {
+      "swissotel": [
+       "y",
+       "Sí"
+      ],
+      "laguardia": [
+       "y",
+       "Sí"
+      ],
+      "candelaria": [
+       "u",
+       "No especifica"
+      ],
+      "villavieja": [
+       "y",
+       "Sí"
+      ]
+     }
+    ],
+    [
+     "Coreógrafo para el vals",
+     {
+      "swissotel": [
+       "y",
+       "Sí"
+      ],
+      "laguardia": [
+       "y",
+       "Sí"
+      ],
+      "candelaria": [
+       "u",
+       "No especifica"
+      ],
+      "villavieja": [
+       "u",
+       "No especifica"
+      ]
+     }
+    ],
+    [
+     "Ensayo previo",
+     {
+      "swissotel": [
+       "u",
+       "No especifica"
+      ],
+      "laguardia": [
+       "u",
+       "No especifica"
+      ],
+      "candelaria": [
+       "u",
+       "No especifica"
+      ],
+      "villavieja": [
+       "y",
+       "Sí, según disponibilidad"
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "titulo": "Cortesías",
+   "filas": [
+    [
+     "Pirotecnia fría para el vals",
+     {
+      "swissotel": [
+       "n",
+       "No (no se permite en hoteles)"
+      ],
+      "laguardia": [
+       "y",
+       "Sí"
+      ],
+      "candelaria": [
+       "u",
+       "No especifica"
+      ],
+      "villavieja": [
+       "u",
+       "No especifica"
+      ]
+     }
+    ],
+    [
+     "Video del recuerdo para pantallas",
+     {
+      "swissotel": [
+       "y",
+       "Sí, elaborado en el colegio"
+      ],
+      "laguardia": [
+       "y",
+       "Sí, elaborado en el colegio"
+      ],
+      "candelaria": [
+       "u",
+       "No especifica"
+      ],
+      "villavieja": [
+       "u",
+       "No especifica"
+      ]
+     }
+    ],
+    [
+     "Sesión de fotos familiar y portarretrato en la mesa",
+     {
+      "swissotel": [
+       "y",
+       "Sí"
+      ],
+      "laguardia": [
+       "y",
+       "Sí"
+      ],
+      "candelaria": [
+       "u",
+       "No especifica"
+      ],
+      "villavieja": [
+       "u",
+       "No especifica"
+      ]
+     }
+    ],
+    [
+     "Corsage y azahares para los graduados",
+     {
+      "swissotel": [
+       "y",
+       "Sí"
+      ],
+      "laguardia": [
+       "y",
+       "Sí"
+      ],
+      "candelaria": [
+       "u",
+       "No especifica"
+      ],
+      "villavieja": [
+       "u",
+       "No especifica"
+      ]
+     }
+    ],
+    [
+     "Invitado de fiesta gratis por graduado",
+     {
+      "swissotel": [
+       "u",
+       "No especifica"
+      ],
+      "laguardia": [
+       "u",
+       "No especifica"
+      ],
+      "candelaria": [
+       "u",
+       "No especifica"
+      ],
+      "villavieja": [
+       "y",
+       "Sí, uno por graduado desde las 23h00"
+      ]
+     }
+    ],
+    [
+     "Exclusividad: un solo evento por fecha",
+     {
+      "swissotel": [
+       "u",
+       "No especifica"
+      ],
+      "laguardia": [
+       "u",
+       "No especifica"
+      ],
+      "candelaria": [
+       "u",
+       "No especifica"
+      ],
+      "villavieja": [
+       "y",
+       "Sí"
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "titulo": "Pagos y facturación",
+   "filas": [
+    [
+     "Invitados después de la cena",
+     {
+      "swissotel": [
+       "i",
+       "$35 por persona"
+      ],
+      "laguardia": [
+       "u",
+       "Por confirmar"
+      ],
+      "candelaria": [
+       "i",
+       "$20 por persona"
+      ],
+      "villavieja": [
+       "i",
+       "$25 + IVA por persona ($28,75)"
+      ]
+     }
+    ],
+    [
+     "Reserva",
+     {
+      "swissotel": [
+       "i",
+       "Abono del 10%"
+      ],
+      "laguardia": [
+       "i",
+       "Abono del 10%"
+      ],
+      "candelaria": [
+       "i",
+       "Abono del 10%"
+      ],
+      "villavieja": [
+       "u",
+       "No especifica"
+      ]
+     }
+    ],
+    [
+     "Forma de pago",
+     {
+      "swissotel": [
+       "i",
+       "Cronograma de 6 pagos"
+      ],
+      "laguardia": [
+       "i",
+       "Cronograma de 6 pagos"
+      ],
+      "candelaria": [
+       "i",
+       "Total 15 días antes, más un cheque o voucher en garantía hasta 72 horas después"
+      ],
+      "villavieja": [
+       "u",
+       "No especifica; tarifas sujetas a negociación"
+      ]
+     }
+    ],
+    [
+     "Medios de pago",
+     {
+      "swissotel": [
+       "u",
+       "Por confirmar"
+      ],
+      "laguardia": [
+       "u",
+       "Por confirmar"
+      ],
+      "candelaria": [
+       "i",
+       "Tarjeta, cheque o transferencia confirmada 48 horas antes"
+      ],
+      "villavieja": [
+       "u",
+       "No especifica"
+      ]
+     }
+    ],
+    [
+     "Consumos adicionales",
+     {
+      "swissotel": [
+       "u",
+       "No especifica"
+      ],
+      "laguardia": [
+       "u",
+       "No especifica"
+      ],
+      "candelaria": [
+       "i",
+       "Liquidación al cierre, en la factura final del día siguiente"
+      ],
+      "villavieja": [
+       "i",
+       "Barra libre opcional desde $14 + IVA por persona"
+      ]
+     }
+    ],
+    [
+     "Factura",
+     {
+      "swissotel": [
+       "i",
+       "Individual para cada familia, al terminar los pagos"
+      ],
+      "laguardia": [
+       "i",
+       "Individual para cada familia, al terminar los pagos"
+      ],
+      "candelaria": [
+       "i",
+       "Factura final del evento (no dice si es por familia)"
+      ],
+      "villavieja": [
+       "u",
+       "No especifica"
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "titulo": "Contacto",
+   "filas": [
+    [
+     "Contacto",
+     {
+      "swissotel": [
+       "i",
+       "Carla Reyes · 099 258 1706 · @carlareyeseventplannerec"
+      ],
+      "laguardia": [
+       "i",
+       "Carla Reyes · 099 258 1706 · @carlareyeseventplannerec"
+      ],
+      "candelaria": [
+       "i",
+       "Natali Rivas, jefe de eventos · 095 876 8823 · eventos@crsf.com.ec"
+      ],
+      "villavieja": [
+       "i",
+       "099 822 8648 · @villavieja_eventos"
+      ]
+     }
+    ]
+   ]
+  }
+ ]
+}
