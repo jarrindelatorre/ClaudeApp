@@ -1,40 +1,28 @@
 # Votación del lugar de graduación 2027
 
-- `index.html` + carpeta `img/`: página de comparación con el botón **Votar**. Se suben juntas a tu servidor.
-- Los votos se hacen en un formulario de Google y quedan en tu hoja "eleccion ubicacion".
+Sube **toda esta carpeta** a tu servidor tal como está. El servidor necesita PHP, que casi todos los hostings tienen.
 
-## 1. Crear el formulario (5 minutos, sin código)
+| Archivo | Qué hace |
+|---|---|
+| `index.html` | La página para los padres: fotos, precios, comparación y votación. Las fotos van dentro del archivo. |
+| `votar.php` | Recibe los votos y los guarda. |
+| `resultados.php` | Tu página de organizador: conteo, lista de votos y descarga para Excel o Google Sheets. |
+| `config.php` | Tu clave y la opción para abrir o cerrar la votación. |
+| `datos/` | Aquí se guardan los votos. Está protegida para que nadie la abra desde el navegador. |
 
-1. Entra a forms.google.com y crea un **formulario en blanco**.
-2. Título: `Votación: lugar de la graduación 2027`
-3. **Pregunta 1**, de tipo *Respuesta corta* y obligatoria:
-   `Nombre y apellido del estudiante`
-4. **Pregunta 2**, de tipo *Opción múltiple* y obligatoria:
-   `¿Dónde prefieres que sea la fiesta de graduación?`
-   - `Club Rancho San Francisco (Salón La Candelaria)`
-   - `Swissotel Quito (Carla Reyes Event Planner)`
-   - `Quinta Laguardia (Carla Reyes Event Planner)`
+## Antes de subir (1 minuto)
 
-   En los tres puntos (⋮) de la pregunta, activa **Orden aleatorio de las opciones**.
+Abre `config.php` con un editor de texto y cambia `cambia-esta-clave` por una clave tuya. Esa clave protege `resultados.php`.
 
-## 2. Configuración (pestaña Configuración → Respuestas)
+## Uso
 
-- **Recopilar direcciones de correo electrónico** → *Verificadas*
-- **Limitar a 1 respuesta** → activado. Pide iniciar sesión con Google, así hay un voto por cuenta.
-- **Permitir editar respuestas** → activado. Así cada familia puede cambiar su voto.
+- Envía a los padres el link de la carpeta, por ejemplo `https://tuservidor.com/votacion/`.
+- Cada familia escribe el nombre del estudiante y su correo, elige una opción y **confirma** su voto.
+- Para **cambiar el voto** se usa el mismo nombre y el mismo correo. Si alguien intenta votar por el mismo estudiante con otro correo, la página no lo deja.
+- Para ver los resultados entra a `https://tuservidor.com/votacion/resultados.php` con tu clave. El botón **Descargar CSV** baja un archivo que se abre en Excel o Google Sheets; en Sheets usa *Archivo → Importar*.
+- Para **cerrar la votación**, en `config.php` cambia `const VOTACION_ABIERTA = true;` por `false` y vuelve a subir ese archivo.
 
-## 3. Guardar los votos en tu hoja
+## Si algo no funciona
 
-En la pestaña **Respuestas**, toca **Vincular con Hojas de cálculo** → **Seleccionar una hoja de cálculo existente** → elige **eleccion ubicacion**. Google crea una pestaña nueva con cada voto: fecha, correo, estudiante y opción.
-
-## 4. Conectar la página
-
-1. En el formulario, toca **Enviar** → ícono de enlace → copia el link.
-2. Abre `index.html` con un editor de texto, busca `PEGA_AQUI_EL_LINK_DEL_FORMULARIO` y reemplázalo por ese link, entre las comillas.
-3. Sube `index.html` y la carpeta `img/` a tu servidor.
-
-## Durante la votación
-
-- Si dos cuentas votan por el mismo estudiante, aparece repetido en la hoja. Lo ves fácil ordenando por la columna del estudiante.
-- Para cerrar la votación: en la pestaña Respuestas del formulario, desactiva **Aceptando respuestas**.
-- El conteo está en la pestaña **Respuestas → Resumen** del formulario.
+- **Sale "No se pudo conectar con el servidor":** el hosting no tiene PHP o los archivos no están en la misma carpeta.
+- **No se guardan los votos:** la carpeta `datos/` necesita permiso de escritura (755 o 775). Se cambia desde el administrador de archivos del hosting.

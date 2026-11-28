@@ -1,0 +1,17 @@
+"""Genera votacion-graduacion/index.html con las fotos incrustadas.
+Uso: python3 desarrollo-votacion/construir.py"""
+import base64, io, json, pathlib
+from PIL import Image
+aqui = pathlib.Path(__file__).parent
+img = {}
+for k in ('lc', 'al'):
+    img[k] = []
+    for n in range(1, 8):
+        im = Image.open(aqui / 'fotos' / f'{k}{n}.jpg').convert('RGB')
+        im.thumbnail((720, 504))
+        b = io.BytesIO(); im.save(b, 'JPEG', quality=68, optimize=True, progressive=True)
+        img[k].append('data:image/jpeg;base64,' + base64.b64encode(b.getvalue()).decode())
+html = (aqui / 'plantilla.html').read_text(encoding='utf-8').replace('__IMAGES__', json.dumps(img))
+out = aqui.parent / 'votacion-graduacion' / 'index.html'
+out.write_text(html, encoding='utf-8')
+print(out, round(len(html) / 1024), 'KB')

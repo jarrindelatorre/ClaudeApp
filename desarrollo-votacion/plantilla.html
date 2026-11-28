@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Votación Lugar Graduación 2027</title>
+<style>
+:root{color-scheme:light dark;--bg:#fff;--ink:#16171b;--mute:#5d606a;--line:#e3e4e8;--soft:#f5f5f7;--gold:#9a6b12;--ok:#1d6b3a;--err:#c0392b}
+@media(prefers-color-scheme:dark){:root{--bg:#121316;--ink:#ececee;--mute:#a3a6ae;--line:#2c2e34;--soft:#1b1c20;--gold:#e0b45a;--ok:#7fd39d;--err:#ff8a7a}}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;margin:0;overflow-x:clip}
+.band{padding:clamp(24px,3.5vw,48px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{letter-spacing:-.02em;line-height:1.1;margin:0}
+h1{font-size:clamp(30px,4.4vw,46px)}
+h2{font-size:clamp(22px,2.6vw,28px);margin-bottom:14px}
+h3{font-size:21px}
+p{margin:0}
+.top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:end;border-bottom:1px solid var(--line);padding-bottom:22px}
+.lede{color:var(--mute);margin-top:10px;max-width:60ch}
+.ballot{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.ballot label{display:block;font-size:14px;font-weight:600;margin:0 0 4px}
+.ballot input{width:100%;font:16px system-ui,sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);margin-bottom:10px}
+.msg{font-size:14px;margin-top:8px;color:var(--mute)}
+.msg.ok{color:var(--ok);font-weight:600}
+.msg.err{color:var(--err);font-weight:600}
+.who b{font-size:17px}
+.status{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.status b{font-size:17px}
+.btn,.vote{font:600 15px system-ui,sans-serif;padding:10px 16px;border-radius:10px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer;min-height:44px}
+.btn.pri,.card.mine .vote{background:var(--gold);border-color:var(--gold);color:#fff}
+.btn:disabled,.vote:disabled{opacity:.5;cursor:not-allowed}
+.card.mine .vote:disabled{opacity:1;cursor:default}
+.link{background:none;border:0;color:var(--mute);text-decoration:underline;cursor:pointer;font-size:14px;padding:0}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:26px}
+.card{border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.card.mine{outline:3px solid var(--gold);outline-offset:-1px}
+.card.pick{outline:3px dashed var(--gold);outline-offset:-1px}
+.main{aspect-ratio:10/7;width:100%;object-fit:cover;display:block;background:var(--soft)}
+.thumbs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;padding:4px}
+.thumbs button{padding:0;border:2px solid transparent;border-radius:6px;overflow:hidden;cursor:pointer;background:none;aspect-ratio:10/7}
+.thumbs button[aria-pressed=true]{border-color:var(--gold)}
+.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.pnote{font-size:13px;color:var(--mute);padding:2px 10px 0}
+.body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:12px;flex:1}
+.where,.base{font-size:14px;color:var(--mute)}
+.price b{font-size:38px;letter-spacing:-.02em;white-space:nowrap}
+.price span{font-size:14px;color:var(--mute);margin-left:6px}
+.facts{list-style:none;padding:0;margin:0;display:grid;gap:6px;font-size:15px}
+.facts li{display:grid;grid-template-columns:7em minmax(0,1fr);gap:8px;border-top:1px solid var(--line);padding-top:6px}
+.facts li span:first-child{color:var(--mute);font-size:14px}
+.vote{margin-top:auto}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:10px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+thead th{font-size:16px;background:var(--soft)}
+tbody th{font-weight:600;color:var(--mute);font-size:14px;width:15%}
+td ul{margin:0;padding-left:18px}
+.res{display:grid;gap:10px;max-width:760px}
+.row{display:grid;grid-template-columns:minmax(8em,15em) minmax(0,1fr) 5em;gap:12px;align-items:center}
+.bar{height:22px;background:var(--soft);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--gold)}
+.row b{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.locked{background:var(--soft);border:1px dashed var(--line);border-radius:12px;padding:18px;color:var(--mute);max-width:760px}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;font-size:15px;color:var(--mute)}
+.notes h3{font-size:17px;color:var(--ink);margin-bottom:6px}
+.confirm{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--bg);border-top:2px solid var(--gold);box-shadow:0 -6px 20px rgba(0,0,0,.12);padding:14px max(5vw,16px) calc(14px + env(safe-area-inset-bottom,0px))}
+.confirm .in{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.confirm .acts{display:flex;gap:10px}
+body.hasbar{padding-bottom:120px}
+[hidden]{display:none!important}
+@media(max-width:900px){.cards,.top,.notes{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.row{grid-template-columns:minmax(0,7em) minmax(0,1fr) 4.5em}table{font-size:13px}th,td{padding:8px 6px}}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="wrap top">
+  <div>
+   <h1>¿Dónde celebramos la graduación 2027?</h1>
+   <p class="lede">Tres propuestas con el mismo formato, en orden aleatorio cada vez que abres la página. Un voto por familia; puedes cambiarlo mientras la votación esté abierta.</p>
+  </div>
+  <div class="ballot">
+   <form id="login" novalidate>
+    <label for="est">Nombre y apellido del estudiante</label>
+    <input id="est" maxlength="80" autocomplete="off" placeholder="Ej.: María Pérez">
+    <label for="mail">Tu correo</label>
+    <input id="mail" type="email" maxlength="120" autocomplete="email" placeholder="nombre@correo.com">
+    <button class="btn pri" id="enter" style="width:100%">Continuar</button>
+   </form>
+   <div id="who" class="who" hidden>Familia de <b id="famname"></b> · <button class="link" type="button" id="salir">no soy yo</button></div>
+   <div class="msg" id="msg">Para votar, escribe el nombre del estudiante y tu correo. Las propuestas se pueden revisar sin hacerlo.</div>
+   <div class="status" id="status" hidden><span>Tu voto: <b id="myvote"></b></span><button class="btn" type="button" id="change">Cambiar voto</button></div>
+  </div>
+ </div>
+</header>
+
+<main>
+ <section class="band" style="padding-top:0"><div class="wrap"><div class="cards" id="cards"></div></div></section>
+ <section class="band" style="padding-top:8px"><div class="wrap"><h2>Comparación punto por punto</h2><div class="scroll"><table id="cmp"></table></div></div></section>
+ <section class="band" style="padding-top:8px"><div class="wrap"><h2>Resultados</h2><div id="results"><div class="locked">Los resultados se muestran cuando tu familia haya votado, para que nadie vote influido por la tendencia.</div></div></div></section>
+ <section class="band" style="padding-top:8px;border-top:1px solid var(--line)">
+  <div class="wrap notes">
+   <div><h3>Cómo se compara</h3><p>El precio grande es el valor final por adulto con impuestos y servicio incluidos, calculado con lo que dice cada propuesta. Debajo está el valor tal como lo cotizó el proveedor.</p></div>
+   <div><h3>Orden y formato</h3><p>Las tarjetas y columnas se mezclan al azar en cada visita. Cada opción muestra 7 fotos tomadas de su propuesta y los mismos campos.</p></div>
+   <div><h3>Un voto por familia</h3><p>El voto queda asociado al nombre del estudiante y al correo con que se votó. Solo ese correo puede cambiarlo; votar de nuevo reemplaza el voto anterior, nunca se suma.</p></div>
+  </div>
+ </section>
+</main>
+
+<div class="confirm" id="confirm" hidden role="dialog" aria-live="polite"><div class="in"><p id="cq"></p><div class="acts"><button class="btn" type="button" id="cno">Cancelar</button><button class="btn pri" type="button" id="cyes">Confirmar voto</button></div></div></div>
+
+<script>
+const API = 'votar.php'; // debe estar en la misma carpeta que esta página
+const IMG = __IMAGES__;
+
+const C=[
+ {id:'candelaria',name:'Club Rancho San Francisco',sub:'Salón La Candelaria · Km 1.3 Vía a Tanda',img:'lc',
+  adult:118.75,child:null,baseTxt:'Cotizado: $95,00 + 25% (impuestos y servicio)',
+  hours:'8 horas',menu:'4 tiempos + bocaditos de bienvenida + locro al final',
+  drinks:'Cóctel de bienvenida, 1 copa de vino, bebidas soft, cafetería. Descorche ilimitado (licor propio)',
+  music:'Discomóvil 8 horas',
+  decor:['Mesas y platos base a elección','Sillas Tiffany, centros de mesa','2 salas lounge, 6 mesas cocteleras','Bar premium'],
+  extras:['Paramédicos y ambulancia','320 parqueaderos, valet sin costo','Seguridad y cámaras','Camerino y salón de recibimiento','Degustación para 4'],
+  excl:['Audiovisuales y pantallas LED','DJ y orquestas','Producción del evento','Invitados después de la cena: $20 c/u'],
+  pay:'10% para reservar; total 15 días antes. Diners, cheque o transferencia',
+  contact:'Natali Rivas · 095 876 8823'},
+ {id:'swissotel',name:'Swissotel Quito',sub:'Paquete Diamond · Carla Reyes Event Planner',img:'al',
+  photoNote:'Fotos del portafolio de la organizadora; la propuesta no indica en qué sede se tomaron.',
+  adult:119.60,child:71.30,baseTxt:'Cotizado: $104,00 + IVA 15% (servicio 10% ya incluido)',
+  hours:'8 horas + 1 hora de cóctel',menu:'3 tiempos (entrada, plato fuerte, postre) + panes de temporada',
+  drinks:'Barra libre de 10 cócteles ilimitados, champán para el brindis, soft ilimitadas',
+  music:'DJ con cabina LED, sonido, efectos, láser, confeti',
+  decor:['Pasarela de cristal, pista y tarima','Paredes con velos suizos','Centros altos, mesas y sillas especiales','8 cocteleras, 2 lounges, 2 backstage de fotos','Alfombra roja e iluminación LED'],
+  extras:['Hora loca, cámara 360 y photobooth (1 h)','Invitaciones, maestro de ceremonias, coordinador','Coreógrafo para el vals','Video recuerdo, sesión de fotos, corsage, portarretrato','Degustación para 6'],
+  excl:['La propuesta no detalla exclusiones'],
+  pay:'6 cuotas; factura individual por familia',
+  contact:'Carla Reyes · 099 258 1706'},
+ {id:'laguardia',name:'Quinta Laguardia',sub:'Paquete Diamond · Carla Reyes Event Planner',img:'al',rot:1,
+  photoNote:'Fotos del portafolio de la organizadora; la propuesta no indica en qué sede se tomaron.',
+  adult:131.10,child:85.10,baseTxt:'Cotizado: $114,00 + IVA 15% (servicio 10% ya incluido)',
+  hours:'8 horas + 1 hora de cóctel',menu:'4 tiempos (entrada, sorbet, plato fuerte, postre) + locro de medianoche',
+  drinks:'Barra libre de 10 cócteles ilimitados, champán para el brindis, soft ilimitadas',
+  music:'DJ con cabina LED, sonido, efectos, láser, confeti',
+  decor:['Pasarela de cristal, pista y tarima','Decoración floral para la pasarela','Centros altos, mesas y sillas especiales','8 cocteleras, 2 lounges, 2 backstage de fotos','Alfombra roja e iluminación LED'],
+  extras:['Hora loca, cámara 360 y photobooth (1 h)','Invitaciones, maestro de ceremonias, coordinador','Coreógrafo para el vals','Video recuerdo, sesión de fotos, corsage, portarretrato','Degustación para 6'],
+  excl:['La propuesta no detalla exclusiones'],
+  pay:'6 cuotas; factura individual por familia',
+  contact:'Carla Reyes · 099 258 1706'}
+];
+const $=id=>document.getElementById(id);
+const money=n=>'$'+n.toFixed(2).replace('.',',');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const byId=id=>C.find(c=>c.id===id);
+const pics=c=>{const a=IMG[c.img],r=c.rot||0;return a.slice(r).concat(a.slice(0,r))};
+const order=C.map(c=>[Math.random(),c]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+const val=v=>Array.isArray(v)?`<ul>${v.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:esc(v);
+let st={est:null,mail:null,mine:null,abierta:true,res:null,editing:false,pending:null,busy:false};
+
+async function api(body){
+ const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+ return r.json();
+}
+const ERR={datos:'Revisa el nombre del estudiante y el correo.',otro_correo:'Esta familia ya votó con otro correo. Usa ese mismo correo para ver o cambiar el voto.',cerrada:'La votación ya está cerrada.',opcion:'Opción no válida.',servidor:'Error del servidor. Intenta de nuevo.'};
+const msg=(t,cls='')=>{const m=$('msg');m.textContent=t;m.className='msg '+cls};
+
+function cards(){
+ const locked=st.est&&(!st.abierta||(st.mine&&!st.editing));
+ $('cards').innerHTML=order.map(c=>{const ps=pics(c);return `
+ <article class="card${st.mine===c.id?' mine':''}${st.pending===c.id?' pick':''}">
+  <img class="main" src="${ps[0]}" alt="${esc(c.name)}">
+  <div class="thumbs">${ps.map((src,i)=>`<button type="button" aria-pressed="${i==0}" data-i="${i}" aria-label="Foto ${i+1}"><img src="${src}" alt=""></button>`).join('')}</div>
+  ${c.photoNote?`<p class="pnote">${esc(c.photoNote)}</p>`:''}
+  <div class="body">
+   <div><h3>${esc(c.name)}</h3><p class="where">${esc(c.sub)}</p></div>
+   <div class="price"><b>${money(c.adult)}</b><span>por adulto, con impuestos</span></div>
+   <p class="base">${c.child!=null?'Niño: '+money(c.child)+' con impuestos. ':''}${esc(c.baseTxt)}</p>
+   <ul class="facts">
+    <li><span>Duración</span><span>${val(c.hours)}</span></li>
+    <li><span>Menú</span><span>${val(c.menu)}</span></li>
+    <li><span>Bebidas</span><span>${val(c.drinks)}</span></li>
+    <li><span>Música</span><span>${val(c.music)}</span></li>
+   </ul>
+   <button class="vote" type="button" data-vote="${c.id}"${locked?' disabled':''}>${st.mine===c.id?(st.editing?'Tu voto actual':'Tu voto ✓'):(st.mine&&st.editing?'Cambiar a esta opción':'Votar por esta opción')}</button>
+  </div>
+ </article>`}).join('');
+}
+function table(){
+ const rows=[['Precio por adulto',c=>money(c.adult)],['Precio por niño',c=>c.child==null?'No indicado':money(c.child)],
+  ['Valor cotizado',c=>c.baseTxt],['Duración',c=>c.hours],['Menú',c=>c.menu],['Bebidas',c=>c.drinks],['Música',c=>c.music],
+  ['Decoración',c=>c.decor],['Otros servicios',c=>c.extras],['No incluye',c=>c.excl],['Forma de pago',c=>c.pay],['Contacto',c=>c.contact]];
+ $('cmp').innerHTML=`<thead><tr><th></th>${order.map(c=>`<th scope="col">${esc(c.name)}</th>`).join('')}</tr></thead><tbody>${rows.map(([l,f])=>`<tr><th scope="row">${l}</th>${order.map(c=>`<td>${val(f(c))}</td>`).join('')}</tr>`).join('')}</tbody>`;
+}
+function results(){
+ const r=st.res;
+ if(!st.mine||!r){$('results').innerHTML='<div class="locked">Los resultados se muestran cuando tu familia haya votado, para que nadie vote influido por la tendencia.</div>';return}
+ const n=r.total||1;
+ $('results').innerHTML='<div class="res">'+order.map(c=>{const k=r[c.id]||0,p=Math.round(k/n*100);
+  return `<div class="row"><span>${esc(c.name)}</span><div class="bar"><i style="width:${p}%"></i></div><b>${k} · ${p}%</b></div>`}).join('')+`</div><p class="msg">${r.total} ${r.total==1?'familia ha':'familias han'} votado.</p>`;
+}
+function status(){
+ $('login').hidden=!!st.est;$('who').hidden=!st.est;$('famname').textContent=st.est||'';
+ $('status').hidden=!st.mine;
+ if(st.mine){$('myvote').textContent=byId(st.mine).name;$('change').textContent=st.editing?'Mantener mi voto':'Cambiar voto';$('change').hidden=!st.abierta}
+ $('confirm').hidden=!st.pending;document.body.classList.toggle('hasbar',!!st.pending);
+ if(st.pending)$('cq').textContent=(st.mine?'¿Cambiar tu voto a ':'¿Confirmas tu voto por ')+byId(st.pending).name+' en nombre de la familia de '+st.est+'?';
+}
+function render(){cards();results();status()}
+
+$('login').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const est=$('est').value.trim().replace(/\s+/g,' '),mail=$('mail').value.trim().toLowerCase();
+ if(est.length<3){msg('Escribe el nombre y apellido del estudiante.','err');$('est').focus();return}
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)){msg('Escribe un correo válido.','err');$('mail').focus();return}
+ $('enter').disabled=true;msg('Verificando…');
+ try{const d=await api({accion:'consultar',estudiante:est,correo:mail});
+  if(!d.ok)msg(ERR[d.error]||ERR.servidor,'err');
+  else{st.est=est;st.mail=mail;st.mine=d.opcion||null;st.abierta=d.abierta!==false;st.res=d.resultados;
+   try{localStorage.setItem('votante',JSON.stringify({est,mail}))}catch(_){}
+   msg(!st.abierta?'La votación está cerrada.':st.mine?'Ya votaste. Puedes cambiar tu voto.':'Elige una opción en las tarjetas.',st.abierta?'ok':'err');render()}
+ }catch(_){msg('No se pudo conectar con el servidor. Intenta de nuevo.','err')}
+ $('enter').disabled=false;
+});
+$('salir').addEventListener('click',()=>{st={est:null,mail:null,mine:null,abierta:true,res:null,editing:false,pending:null,busy:false};try{localStorage.removeItem('votante')}catch(_){}
+ $('est').value='';$('mail').value='';msg('Escribe el nombre del estudiante y tu correo.');render()});
+
+document.addEventListener('click',e=>{
+ const t=e.target.closest('.thumbs button');
+ if(t){const card=t.closest('.card');card.querySelector('.main').src=t.querySelector('img').src;card.querySelectorAll('.thumbs button').forEach(b=>b.setAttribute('aria-pressed',b===t));return}
+ const v=e.target.closest('[data-vote]');if(!v)return;
+ if(!st.est){msg('Primero escribe el nombre del estudiante y tu correo.','err');$('est').focus();window.scrollTo({top:0,behavior:'smooth'});return}
+ if(st.mine===v.dataset.vote){st.editing=false;st.pending=null;msg('Mantienes tu voto actual.','ok');render();return}
+ st.pending=v.dataset.vote;msg('Revisa y confirma tu voto en la barra de abajo.');render();
+});
+$('cno').addEventListener('click',()=>{st.pending=null;msg(st.mine?'No se cambió tu voto.':'Voto cancelado. Puedes elegir otra opción.');render()});
+$('cyes').addEventListener('click',async()=>{
+ if(!st.pending||st.busy)return;st.busy=true;$('cyes').disabled=true;const was=st.mine,choice=st.pending;
+ try{const d=await api({accion:'votar',estudiante:st.est,correo:st.mail,opcion:choice});
+  if(!d.ok){msg(ERR[d.error]||ERR.servidor,'err');if(d.error==='cerrada'){st.abierta=false;st.pending=null}}
+  else{st.mine=d.opcion;st.res=d.resultados;st.pending=null;st.editing=false;
+   msg(was?'Voto cambiado a '+byId(choice).name+'.':'Voto registrado por '+byId(choice).name+'. Puedes cambiarlo mientras la votación siga abierta.','ok')}
+ }catch(_){msg('No se pudo guardar el voto. Revisa tu internet e intenta de nuevo.','err')}
+ st.busy=false;$('cyes').disabled=false;render();
+});
+$('change').addEventListener('click',()=>{st.editing=!st.editing;st.pending=null;msg(st.editing?'Elige la nueva opción en las tarjetas. Tendrás que confirmarla.':'Mantienes tu voto actual.');render()});
+
+table();render();
+try{const v=JSON.parse(localStorage.getItem('votante')||'null');if(v){$('est').value=v.est;$('mail').value=v.mail;$('login').requestSubmit()}}catch(_){}
+</script>
+</body>
+</html>
