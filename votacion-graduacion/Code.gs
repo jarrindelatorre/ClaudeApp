@@ -10,8 +10,8 @@
 
 var OPCIONES = {
   candelaria: 'Club Rancho San Francisco (La Candelaria)',
-  alliance: 'Carla Reyes Event Planner (Swissotel / Quinta Laguardia)',
-  villavieja: 'Villavieja'
+  swissotel: 'Swissotel Quito (Carla Reyes Event Planner)',
+  laguardia: 'Quinta Laguardia (Carla Reyes Event Planner)'
 };
 
 function onOpen() {
