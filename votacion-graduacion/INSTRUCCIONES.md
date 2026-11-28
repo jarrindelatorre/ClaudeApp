@@ -1,52 +1,40 @@
 # Votación del lugar de graduación 2027
 
-Archivos:
-- `index.html`: la página que ven los padres.
-- `img/`: 21 fotos, 7 por propuesta.
-- `Code.gs`: el script que guarda los votos en Google Sheets.
+- `index.html` + carpeta `img/`: página de comparación con el botón **Votar**. Se suben juntas a tu servidor.
+- Los votos se hacen en un formulario de Google y quedan en tu hoja "eleccion ubicacion".
 
-## 1. Crear la hoja de Google (10 minutos)
+## 1. Crear el formulario (5 minutos, sin código)
 
-1. Crea una hoja nueva en Google Sheets, por ejemplo "Votación graduación 2027".
-2. Abre el menú **Extensiones → Apps Script**.
-3. Borra lo que aparece, pega todo el contenido de `Code.gs` y guarda con el ícono del disquete.
-4. Vuelve a la hoja y recárgala. Aparece un menú nuevo llamado **Votación**.
-5. Elige **Votación → Preparar hoja**. Google pide permiso la primera vez; acéptalo con tu cuenta. Se crean las pestañas Familias, Votos, Historial y Config.
-6. En la pestaña **Familias**, escribe el nombre de cada estudiante en la columna B, uno por fila, y deja vacía la columna A.
-7. Elige **Votación → Generar códigos faltantes**. Cada estudiante recibe un código de 6 caracteres.
+1. Entra a forms.google.com y crea un **formulario en blanco**.
+2. Título: `Votación: lugar de la graduación 2027`
+3. **Pregunta 1**, de tipo *Respuesta corta* y obligatoria:
+   `Nombre y apellido del estudiante`
+4. **Pregunta 2**, de tipo *Opción múltiple* y obligatoria:
+   `¿Dónde prefieres que sea la fiesta de graduación?`
+   - `Club Rancho San Francisco (Salón La Candelaria)`
+   - `Swissotel Quito (Carla Reyes Event Planner)`
+   - `Quinta Laguardia (Carla Reyes Event Planner)`
 
-## 2. Publicar el script
+   En los tres puntos (⋮) de la pregunta, activa **Orden aleatorio de las opciones**.
 
-1. En Apps Script, toca **Implementar → Nueva implementación**.
-2. En el engranaje, elige el tipo **Aplicación web**.
-3. En "Ejecutar como" elige **Yo**, y en "Quién tiene acceso" elige **Cualquier usuario**.
-4. Toca **Implementar** y copia la URL que termina en `/exec`.
+## 2. Configuración (pestaña Configuración → Respuestas)
 
-## 3. Conectar la página
+- **Recopilar direcciones de correo electrónico** → *Verificadas*
+- **Limitar a 1 respuesta** → activado. Pide iniciar sesión con Google, así hay un voto por cuenta.
+- **Permitir editar respuestas** → activado. Así cada familia puede cambiar su voto.
 
-1. Abre `index.html` con un editor de texto y busca `PEGA_AQUI_LA_URL_DE_APPS_SCRIPT`.
-2. Reemplázalo por la URL `/exec`, entre las comillas.
-3. Sube `index.html` y la carpeta `img/` a tu servidor, en la misma carpeta.
+## 3. Guardar los votos en tu hoja
 
-## 4. Enviar los códigos
+En la pestaña **Respuestas**, toca **Vincular con Hojas de cálculo** → **Seleccionar una hoja de cálculo existente** → elige **eleccion ubicacion**. Google crea una pestaña nueva con cada voto: fecha, correo, estudiante y opción.
 
-Envía a cada familia el link de la página y su código. Ejemplo de mensaje:
+## 4. Conectar la página
 
-> Hola, ya pueden votar por el lugar de la graduación: https://tuservidor.com/votacion/
-> El código de su familia es: **K7MPQ2**
+1. En el formulario, toca **Enviar** → ícono de enlace → copia el link.
+2. Abre `index.html` con un editor de texto, busca `PEGA_AQUI_EL_LINK_DEL_FORMULARIO` y reemplázalo por ese link, entre las comillas.
+3. Sube `index.html` y la carpeta `img/` a tu servidor.
 
 ## Durante la votación
 
-- La pestaña **Votos** tiene una fila por familia, con su voto actual y cuántas veces lo cambió.
-- La pestaña **Historial** registra cada voto y cada cambio, con la fecha.
-- Para cerrar la votación, escribe `NO` en la celda A2 de la pestaña **Config**. Para reabrirla, escribe `SI`.
-- Si una familia pierde su código, búscalo en la pestaña **Familias**.
-
-## Si cambias el script después
-
-Usa **Implementar → Gestionar implementaciones → editar (lápiz) → Versión: nueva versión**. Así la URL sigue siendo la misma y no hay que tocar `index.html`.
-
-## Para tener en cuenta
-
-- El código es lo único que identifica a una familia. Quien tenga el código puede votar o cambiar el voto de esa familia, así que envíalo solo a esa familia.
-- Las familias ven los resultados solo después de votar. Tú ves todo en la hoja en cualquier momento.
+- Si dos cuentas votan por el mismo estudiante, aparece repetido en la hoja. Lo ves fácil ordenando por la columna del estudiante.
+- Para cerrar la votación: en la pestaña Respuestas del formulario, desactiva **Aceptando respuestas**.
+- El conteo está en la pestaña **Respuestas → Resumen** del formulario.
