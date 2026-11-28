@@ -4,7 +4,7 @@ import base64, io, json, pathlib
 from PIL import Image
 aqui = pathlib.Path(__file__).parent
 img = {}
-for k in ('lc', 'al'):
+for k in ('lc', 'al', 'vv'):
     img[k] = []
     for n in range(1, 8):
         im = Image.open(aqui / 'fotos' / f'{k}{n}.jpg').convert('RGB')

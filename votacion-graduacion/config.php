@@ -11,6 +11,7 @@ const OPCIONES = [
   'candelaria' => 'Club Rancho San Francisco (Salón La Candelaria)',
   'swissotel'  => 'Swissotel Quito (Carla Reyes Event Planner)',
   'laguardia'  => 'Quinta Laguardia (Carla Reyes Event Planner)',
+  'villavieja' => 'Villavieja',
 ];
 
 const ARCHIVO_VOTOS = __DIR__ . '/datos/votos.json';
