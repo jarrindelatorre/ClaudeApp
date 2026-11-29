@@ -33,7 +33,7 @@ input{font:16px system-ui;padding:10px;border:1px solid #ccc;border-radius:8px}.
 <?php elseif (!$ok): ?>
   <form method="post"><p>Clave del organizador:</p><input type="password" name="clave" autofocus> <button>Entrar</button></form>
 <?php else: $r = conteo($votos); $n = max(1, $r['total']); ?>
-  <p class="muted"><?= $r['total'] ?> familias han votado · Votación <?= VOTACION_ABIERTA ? 'abierta' : 'cerrada' ?></p>
+  <p class="muted"><?= $r["total"] ?> <?= $r["total"] == 1 ? "familia ha" : "familias han" ?> votado · Votación <?= VOTACION_ABIERTA ? 'abierta' : 'cerrada' ?></p>
   <?php foreach (OPCIONES as $k => $nom): $p = round($r[$k] / $n * 100); ?>
     <div class="row"><span><?= $h($nom) ?></span><div class="bar"><i style="width:<?= $p ?>%"></i></div><b><?= $r[$k] ?> · <?= $p ?>%</b></div>
   <?php endforeach; ?>

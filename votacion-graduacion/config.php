@@ -2,13 +2,13 @@
 // ===== Configuración de la votación =====
 
 // Cambia esta clave antes de subir: protege la página de resultados.
-const CLAVE_ADMIN = 'DARIO';
+const CLAVE_ADMIN = 'cambia-esta-clave';
 
 // true = votación abierta, false = cerrada (nadie puede votar ni cambiar su voto).
 const VOTACION_ABIERTA = true;
 
 const OPCIONES = [
-  'candelaria' => 'Club Rancho San Francisco (Salón La Candelaria)',
+  'candelaria' => 'Club Rancho San Francisco (Plaza La Unión)',
   'swissotel'  => 'Swissotel Quito (Carla Reyes Event Planner)',
   'laguardia'  => 'Quinta Laguardia (Carla Reyes Event Planner)',
 ];
