@@ -2,7 +2,7 @@
 // ===== Configuración de la votación =====
 
 // Cambia esta clave antes de subir: protege la página de resultados.
-const CLAVE_ADMIN = 'cambia-esta-clave';
+const CLAVE_ADMIN = 'DARIO';
 
 // true = votación abierta, false = cerrada (nadie puede votar ni cambiar su voto).
 const VOTACION_ABIERTA = true;

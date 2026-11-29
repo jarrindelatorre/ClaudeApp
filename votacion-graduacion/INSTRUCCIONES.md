@@ -1,31 +1,31 @@
 # Votación del lugar de graduación 2027
 
-Sube **toda esta carpeta** a tu servidor tal como está. El servidor necesita PHP, que casi todos los hostings tienen.
+Sube **todo el contenido de esta carpeta** a la carpeta `aai` de tu servidor (jarrindelatorre.com/aai). El servidor necesita PHP.
 
 | Archivo | Qué hace |
 |---|---|
-| `index.html` | La página para los padres: las 3 opciones con fotos, precios y votación. Las fotos van dentro del archivo. |
+| `index.html` | La página para los padres: cabecera, las 3 opciones con fotos y precios, y la votación. |
+| `Comparativo-graduacion-2027.pdf` | El comparativo que se descarga con el botón MIRA MÁS DETALLES. |
+| `descargar.php` | Entrega ese PDF como descarga. |
 | `votar.php` | Recibe los votos y los guarda. |
-| `resultados.php` | Tu página de organizador: conteo, lista de votos y descarga para Excel o Google Sheets. |
-| `config.php` | Tu clave y la opción para abrir o cerrar la votación. |
-| `Comparativo-graduacion-2027.xlsx` | El Excel con el comparativo de las 3 opciones. |
-| `descargar.php` | Entrega ese Excel como descarga al tocar MIRA MÁS DETALLES. |
-| `fotos/` | Fotos en alta resolución para el carrusel. Si falta, el carrusel muestra las fotos pequeñas. |
+| `resultados.php` | Tu página de organizador: conteo, lista de familias que votaron y descarga en CSV. |
+| `config.php` | La clave de `resultados.php` y la opción para abrir o cerrar la votación. |
+| `fotos/` | Fotos en alta resolución para el carrusel. |
 | `datos/` | Aquí se guardan los votos. Está protegida para que nadie la abra desde el navegador. |
 
-## Antes de subir (1 minuto)
+## Publicar desde cero (reinicio)
 
-Abre `config.php` con un editor de texto y cambia `cambia-esta-clave` por una clave tuya. Esa clave protege `resultados.php`.
+1. En el administrador de archivos de tu hosting, **borra la carpeta `aai` completa** (o todo lo que tiene dentro). Así se eliminan los votos de prueba y los archivos viejos (Excel, fotos de Villavieja).
+2. Sube todo el contenido de esta carpeta a una carpeta `aai` nueva.
+3. Revisa que la carpeta `datos/` tenga permiso de escritura (755 o 775).
+4. Comprueba:
+   - https://jarrindelatorre.com/aai/ muestra las 3 opciones.
+   - https://jarrindelatorre.com/aai/descargar.php descarga el PDF.
+   - https://jarrindelatorre.com/aai/resultados.php pide la clave y muestra "0 familias han votado".
 
-## Uso
+## Durante la votación
 
-- Envía a los padres el link de la carpeta, por ejemplo `https://tuservidor.com/votacion/`.
-- Cada familia escribe el nombre del estudiante y su correo, elige una opción y **confirma** su voto.
-- Para **cambiar el voto** se usa el mismo nombre y el mismo correo. Si alguien intenta votar por el mismo estudiante con otro correo, la página no lo deja.
-- Para ver los resultados entra a `https://tuservidor.com/votacion/resultados.php` con tu clave. El botón **Descargar CSV** baja un archivo que se abre en Excel o Google Sheets; en Sheets usa *Archivo → Importar*.
-- Para **cerrar la votación**, en `config.php` cambia `const VOTACION_ABIERTA = true;` por `false` y vuelve a subir ese archivo.
-
-## Si algo no funciona
-
-- **Sale "No se pudo conectar con el servidor":** el hosting no tiene PHP o los archivos no están en la misma carpeta.
-- **No se guardan los votos:** la carpeta `datos/` necesita permiso de escritura (755 o 775). Se cambia desde el administrador de archivos del hosting.
+- Cada familia escribe el nombre del estudiante y su correo, elige una opción y confirma. Puede cambiar su voto con el mismo nombre y correo.
+- Resultados: https://jarrindelatorre.com/aai/resultados.php con la clave de `config.php`.
+- Para cerrar la votación: en `config.php` cambia `const VOTACION_ABIERTA = true;` por `false`.
+- Historial de cada voto y cambio: `datos/historial.csv` (se baja desde el administrador de archivos).

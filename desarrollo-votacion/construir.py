@@ -15,8 +15,12 @@ for k in ('lc', 'sw', 'lg'):
 # --- Comparativo: se lee tal cual del Excel del comité (comparativo.xlsx) ---
 # Las tarjetas toman sus datos de aquí, y el botón MIRA MÁS DETALLES descarga este mismo archivo.
 import shutil
-EXCEL = 'Comparativo-graduacion-2027.xlsx'
-shutil.copyfile(aqui / 'comparativo.xlsx', aqui.parent / 'votacion-graduacion' / EXCEL)
+PDF = 'Comparativo-graduacion-2027.pdf'   # lo descarga el botón MIRA MÁS DETALLES (vía descargar.php)
+if (aqui / 'comparativo.pdf').is_file():
+    shutil.copyfile(aqui / 'comparativo.pdf', aqui.parent / 'votacion-graduacion' / PDF)
+else:
+    print('AVISO: falta desarrollo-votacion/comparativo.pdf; el botón MIRA MÁS DETALLES no tendrá archivo')
+cabecera = 'data:image/png;base64,' + base64.b64encode((aqui / 'cabecera.png').read_bytes()).decode()
 import openpyxl
 ws = openpyxl.load_workbook(aqui / 'comparativo.xlsx', data_only=True).active
 COLS = {'B': 'swissotel', 'C': 'laguardia', 'D': 'candelaria'}
@@ -66,7 +70,7 @@ for requerida in ('Adulto con impuestos', 'Niño con impuestos', 'Adulto, sin im
     assert any(e.startswith(requerida) for e in etiquetas), f'Falta en el Excel la fila que usan las tarjetas: {requerida}'
 det_js = json.dumps(det, ensure_ascii=False).replace('<', '\\u003c')
 print('Excel:', len(det['secciones']), 'secciones,', len(etiquetas), 'filas')
-html = (aqui / 'plantilla.html').read_text(encoding='utf-8').replace('__IMAGES__', json.dumps(img)).replace('__DETALLE__', det_js).replace('__EXCEL__', EXCEL)
+html = (aqui / 'plantilla.html').read_text(encoding='utf-8').replace('__IMAGES__', json.dumps(img)).replace('__DETALLE__', det_js).replace('__CABECERA__', cabecera)
 out = aqui.parent / 'votacion-graduacion' / 'index.html'
 out.write_text(html, encoding='utf-8')
 print(out, round(len(html) / 1024), 'KB')

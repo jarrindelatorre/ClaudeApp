@@ -13,6 +13,10 @@ body{background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-syste
 .wrap{max-width:1240px;margin:0 auto}
 h1,h2,h3{letter-spacing:-.02em;line-height:1.1;margin:0}
 h1{font-size:clamp(30px,4.4vw,46px)}
+.banner{margin:0}
+.banner img{display:block;width:100%;max-width:760px;height:auto;background:#fff;border-radius:12px}
+@media(prefers-color-scheme:dark){.banner img{padding:10px 14px}}
+.pregunta{margin-top:14px;font-size:clamp(22px,2.6vw,30px);font-weight:700;letter-spacing:-.02em;line-height:1.15}
 h2{font-size:clamp(22px,2.6vw,28px);margin-bottom:14px}
 h3{font-size:21px}
 p{margin:0}
@@ -122,7 +126,8 @@ body.lbopen{overflow:hidden}
 <header class="band">
  <div class="wrap top">
   <div>
-   <h1>¿Dónde celebramos la graduación 2027?</h1>
+   <h1 class="banner"><img src="__CABECERA__" alt="Alliance Academy International · Seniors 2027 · Seniors Party Locations"></h1>
+   <p class="pregunta">¿Dónde celebramos la fiesta de graduación?</p>
    <p class="lede">Tres propuestas con el mismo formato, en orden aleatorio cada vez que abres la página. Un voto por familia; puedes cambiarlo mientras la votación esté abierta.</p>
   </div>
   <div class="ballot">
@@ -142,7 +147,7 @@ body.lbopen{overflow:hidden}
 
 <main>
  <section class="band" style="padding-top:0"><div class="wrap"><div class="cards" id="cards"></div></div></section>
- <section class="band" style="padding-top:0"><div class="wrap more"><a class="btn pri big" href="descargar.php">MIRA MÁS DETALLES</a><p class="msg">Descarga el comparativo completo de las 3 opciones en Excel: comida, licores, decoración, sonido, animación, coordinación, cortesías y forma de pago.</p></div></section>
+ <section class="band" style="padding-top:0"><div class="wrap more"><a class="btn pri big" href="descargar.php">MIRA MÁS DETALLES</a><p class="msg">Descarga el comparativo completo de las 3 opciones en PDF: comida, licores, decoración, sonido, animación, coordinación, cortesías y forma de pago.</p></div></section>
  <section class="band" style="padding-top:8px"><div class="wrap"><h2>Resultados</h2><div id="results"><div class="locked">Los resultados se muestran cuando tu familia haya votado, para que nadie vote influido por la tendencia.</div></div></div></section>
 </main>
 
