@@ -43,7 +43,7 @@
       .num { width: 120px; height: 120px; margin-bottom: 20px; display: flex; align-items: center; justify-content: center; background: #fff; color: var(--red); font-weight: 800; font-size: 96px; line-height: 1; text-shadow: none; padding-top: 10px; }
       .num.b { color: var(--blue); }
       .tag { display: inline-block; padding: 10px 40px 16px; font-weight: 800; font-size: 50px; line-height: 1; text-shadow: none; background: #fff; color: var(--blue); }
-      #logo-in { position: absolute; left: 560px; top: 160px; width: 800px; filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.5)); }
+      #logo-in { position: absolute; left: 110px; top: 250px; width: 560px; filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.5)); }
       .confetti { position: absolute; width: 14px; height: 22px; }
       #texture { position: absolute; inset: 0; width: 1920px; height: 1080px; mix-blend-mode: overlay; opacity: 0.25; }
     </style>
@@ -55,7 +55,8 @@
         <div class="scene" id="s0">
           <div class="bg"><img src="assets/fotos/chiva.jpg" alt="" /></div>
           <div class="veil" style="background: radial-gradient(ellipse at 50% 45%, rgba(255, 255, 255, 0.55) 0%, rgba(21, 84, 192, 0.55) 60%, rgba(13, 58, 140, 0.8) 100%)"></div>
-          <div id="logo-in"><div class="torn" style="position: absolute; left: -40px; top: -30px; width: 880px; height: 740px; background: #fffdf7"></div><img src="assets/logo-fiestas.png" alt="Fiestas de Quito" style="position: relative; width: 800px; display: block" /></div>
+          <div id="logo-in"><div class="torn" style="position: absolute; left: -30px; top: -24px; width: 620px; height: 520px; background: #fffdf7"></div><img src="assets/logo-fiestas.png" alt="Fiestas de Quito" style="position: relative; width: 560px; display: block" /></div>
+          <div class="t" id="jueves" style="left: 760px; top: 250px; width: 1080px; text-align: center"><div class="xl" style="font-size: 190px; line-height: 0.9">¡ESTE</div><div class="xl" style="font-size: 250px; line-height: 0.9"><span class="strip r torn">JUEVES!</span></div></div>
         </div>
 
         <!-- DP1 · 492 años -->
@@ -77,8 +78,7 @@
           <div class="bg"><img src="assets/fotos/leyenda.jpg" alt="" /></div>
           <div class="veil" style="background: linear-gradient(110deg, rgba(232, 55, 62, 0.9) 0%, rgba(184, 32, 42, 0.78) 45%, rgba(21, 84, 192, 0.55) 100%)"></div>
           <div class="t" id="t2" style="left: 140px; top: 210px">
-            <div class="m">Este</div>
-            <div class="xl">4 de diciembre</div>
+            <div class="xl">Este jueves</div>
             <div class="m" style="margin-top: 26px">Juegos · Creatividad · Sabores quiteños</div>
             <div class="l" style="margin-top: 22px; font-size: 64px"><span class="strip b torn">¡Súmate con tu equipo!</span></div>
           </div>
@@ -103,7 +103,7 @@
             <div class="l"><span class="strip r torn">Campeonato</span></div>
             <div class="xl" style="margin-top: 6px">de 40</div>
             <div class="m" style="margin-top: 26px">En parejas · $10</div>
-            <div class="s" style="margin-top: 8px">Inscríbete hasta el <b>2 de diciembre</b> con <b>Juan Pablo Martínez</b></div>
+            <div class="s" style="margin-top: 8px">Inscríbete con <b>Juan Pablo Martínez</b></div>
             <div class="tag torn" style="margin-top: 30px; font-size: 42px; line-height: 1.25">1.º lugar: premio sorpresa + trofeo<br />2.º lugar: trofeo</div>
           </div>
           <div class="pop" id="p3"><img src="assets/fotos/cuarenta-pop.png" alt="" /></div>
@@ -145,7 +145,7 @@
           <div class="pop" id="p6"><img src="assets/fotos/chiva-pop.png" alt="" /></div>
           <div class="t" id="t6" style="left: 0; top: 650px; width: 1920px; text-align: center">
             <div class="xl" style="font-size: 170px"><span class="strip r torn">¡Qué viva Quito!</span></div>
-            <div class="m" style="margin-top: 22px">Nos vemos el 4 de diciembre</div>
+            <div class="m" style="margin-top: 22px">¡Nos vemos este jueves!</div>
           </div>
           <img id="logo-out" src="assets/logo-fiestas.png" alt="" style="position: absolute; left: 70px; top: 50px; width: 300px; filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.5))" />
         </div>
@@ -221,7 +221,9 @@
 
       /* Intro */
       scene(0, 1.2, 1.05);
-      tl.fromTo("#logo-in", { scale: 0, rotation: -14 }, { scale: 1, rotation: -2, duration: 0.9, ease: "back.out(2)" }, 0.4);
+      tl.fromTo("#logo-in", { scale: 0, rotation: -14 }, { scale: 1, rotation: -2, duration: 0.9, ease: "back.out(2)" }, 0.3);
+      tl.fromTo("#jueves", { scale: 0.4, opacity: 0, rotation: 6 }, { scale: 1, opacity: 1, rotation: 0, duration: 0.8, ease: "back.out(2)" }, 0.9);
+      tl.fromTo("#jueves", { scale: 1 }, { scale: 1.06, duration: 0.4, ease: "sine.inOut", yoyo: true, repeat: 3, immediateRender: false }, 2.0);
 
       /* DP1 */
       wipe(T[1]); scene(1);
