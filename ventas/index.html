@@ -72,6 +72,13 @@ details{margin-top:24px;background:var(--card);border-radius:14px;padding:12px 1
 summary{cursor:pointer;font-weight:600;min-height:32px}
 .edit{display:grid;grid-template-columns:minmax(0,1fr) 7em 44px;gap:8px;margin:8px 0}
 .muted{color:var(--mut);font-size:14px}
+.foto{display:flex;gap:10px;align-items:center;margin:4px 0 12px}
+.foto img,.mini{width:56px;height:56px;object-fit:cover;border-radius:8px;border:2px solid var(--line);cursor:pointer;background:var(--line)}
+.filebtn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:12px;background:var(--line);font:700 15px Rubik,sans-serif;cursor:pointer;color:var(--ink)}
+.filebtn input{position:absolute;width:1px;height:1px;opacity:0}
+#visor{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;place-items:center;padding:16px;z-index:9}
+#visor.on{display:grid}#visor img{max-width:100%;max-height:85vh;border-radius:10px}
+#visor button{position:absolute;top:12px;right:12px;background:#fff;color:#000}
 .cajabox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:12px;align-items:end;margin-top:18px}
 @media(max-width:600px){.cajabox{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}.bar{grid-template-columns:6em minmax(0,1fr) 5.5em}}
@@ -96,6 +103,11 @@ summary{cursor:pointer;font-weight:600;min-height:32px}
       <label for="recibido">Recibido (para calcular el vuelto)</label>
       <input id="recibido" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0,00">
       <div class="vuelto"><span>Vuelto</span><span class="r num" id="vuelto">—</span></div>
+    </div>
+    <div id="trf" style="display:none">
+      <label>Foto del comprobante de la transferencia</label>
+      <div class="foto"><label class="filebtn" id="fotoBtn">📷 Subir foto<input type="file" id="fotoIn" accept="image/*"></label><img id="fotoPrev" alt="Comprobante" hidden><button class="del" id="fotoQuitar" hidden>Quitar</button></div>
+      <p class="muted" id="fotoNo" hidden>Para subir fotos abrí la caja con tu cuenta (dueño o editor).</p>
     </div>
     <button class="btn cobrar" id="cobrar" disabled>Cobrar</button>
     <button class="btn sec" id="limpiar">Vaciar venta</button>
@@ -147,6 +159,8 @@ summary{cursor:pointer;font-weight:600;min-height:32px}
   </details>
 </section>
 
+<div id="visor" role="dialog" aria-label="Comprobante"><button class="btn" id="visorX" aria-label="Cerrar">×</button><img id="visorImg" alt="Comprobante"></div>
+<input type="file" id="fotoLuego" accept="image/*" hidden>
 <script>
 {
 const DEF=[{n:'Hornado',p:5.5},{n:'Mote',p:3},{n:'Colas',p:1},{n:'Helado simple',p:1.5},{n:'Espumilla',p:0.75}];
@@ -178,7 +192,21 @@ function add(i,d){cart[i]=Math.max(0,(cart[i]||0)+d);if(!cart[i])delete cart[i];
 
 $('prods').addEventListener('click',e=>{const b=e.target.closest('.prod');if(b)add(+b.dataset.i,1)});
 $('lines').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.m)add(+b.dataset.m,-1);if(b.dataset.p)add(+b.dataset.p,1)});
-document.querySelectorAll('[data-pago]').forEach(b=>b.addEventListener('click',()=>{pago=b.dataset.pago;document.querySelectorAll('[data-pago]').forEach(x=>x.setAttribute('aria-pressed',x===b));$('efe').style.display=pago==='Efectivo'?'':'none'}));
+document.querySelectorAll('[data-pago]').forEach(b=>b.addEventListener('click',()=>{pago=b.dataset.pago;document.querySelectorAll('[data-pago]').forEach(x=>x.setAttribute('aria-pressed',x===b));$('efe').style.display=pago==='Efectivo'?'':'none';$('trf').style.display=pago==='Efectivo'?'none':''}));
+let assets=null,fotoFile=null,fotoUrl=null,fotoPara=null;
+async function comprimir(f){
+  try{const bmp=await createImageBitmap(f);const k=Math.min(1,1600/Math.max(bmp.width,bmp.height));const c=document.createElement('canvas');c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
+    return await new Promise(res=>c.toBlob(b=>res(b||f),'image/jpeg',.8))}catch(e){return f}
+}
+async function subirFoto(f){if(!assets)throw new Error('sin assets');const b=await comprimir(f);const a=await assets.upload(b);return a.id}
+function limpiarFoto(){fotoFile=null;if(fotoUrl)URL.revokeObjectURL(fotoUrl);fotoUrl=null;$('fotoIn').value='';$('fotoPrev').hidden=true;$('fotoQuitar').hidden=true}
+$('fotoIn').addEventListener('change',()=>{const f=$('fotoIn').files[0];if(!f)return;limpiarFoto();fotoFile=f;fotoUrl=URL.createObjectURL(f);$('fotoPrev').src=fotoUrl;$('fotoPrev').hidden=false;$('fotoQuitar').hidden=false});
+$('fotoQuitar').addEventListener('click',limpiarFoto);
+function ver(src){$('visorImg').src=src;$('visor').classList.add('on')}
+$('fotoPrev').addEventListener('click',()=>ver(fotoUrl));
+$('visorX').addEventListener('click',()=>$('visor').classList.remove('on'));
+$('visor').addEventListener('click',e=>{if(e.target.id==='visor')$('visor').classList.remove('on')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('visor').classList.remove('on')});
 $('recibido').addEventListener('input',renderCart);
 $('limpiar').addEventListener('click',()=>{cart={};$('recibido').value='';renderCart()});
 
@@ -190,11 +218,12 @@ $('cobrar').addEventListener('click',async()=>{
   const total=Math.round(items.reduce((s,x)=>s+x.p*x.q,0)*100)/100;
   const now=new Date(),id=now.getTime()+'-'+Math.random().toString(36).slice(2,6);
   const v={id,ts:now.getTime(),fecha:hoy(),items,total,pago};
-  $('cobrar').disabled=true;
+  $('cobrar').disabled=true;let sinFoto=false;
+  if(pago!=='Efectivo'&&fotoFile){aviso('Subiendo foto…');try{v.foto=await subirFoto(fotoFile)}catch(e){sinFoto=true}}
   try{
     if(db)await db.collection('ventas').doc(id).set(v);
     else{const all=LS.get('ventas',[]);all.push(v);LS.set('ventas',all);ventas=all.filter(x=>enRango(x.fecha));renderRes()}
-    cart={};$('recibido').value='';renderCart();aviso('Venta guardada: '+fmt(total));
+    cart={};$('recibido').value='';limpiarFoto();renderCart();aviso(sinFoto?'Venta guardada, pero la foto no se pudo subir. Subila desde la lista.':'Venta guardada: '+fmt(total),sinFoto);
   }catch(err){aviso(err&&err.code==='quota_exceeded'?'Se llenó el almacenamiento. Avisá para limpiar ventas viejas.':'No se pudo guardar. Probá de nuevo.',true);$('cobrar').disabled=false}
 });
 
@@ -215,7 +244,7 @@ function renderRes(){
     $('tabla').innerHTML=Object.keys(d).sort().reverse().map(f=>`<tr><td>${esc(f.split('-').reverse().join('/'))}</td><td class="r">${d[f].n}</td><td class="r">${fmt(d[f].v)}</td><td class="r">${fmt(d[f].g)}</td><td class="r">${fmt(d[f].v-d[f].g)}</td></tr>`).join('');
   }else{
     $('thead').innerHTML='<tr><th>Hora</th><th>Detalle</th><th>Pago</th><th class="r">Total</th><th></th></tr>';
-    $('tabla').innerHTML=vs.map(v=>`<tr><td>${esc(new Date(v.ts).toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit'}))}</td><td>${(v.items||[]).map(x=>esc(x.q+' '+x.n)).join(', ')}</td><td>${esc(v.pago)}</td><td class="r">${fmt(v.total)}</td><td><button class="del" data-del="${esc(v.id)}">Anular</button></td></tr>`).join('');
+    $('tabla').innerHTML=vs.map(v=>`<tr><td>${esc(new Date(v.ts).toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit'}))}</td><td>${(v.items||[]).map(x=>esc(x.q+' '+x.n)).join(', ')}</td><td>${esc(v.pago)}${v.pago!=='Efectivo'?(typeof v.foto==='string'?` <img class="mini" data-ver="${esc(v.foto)}" alt="Comprobante" src="/_blob/${encodeURIComponent(v.foto)}">`:(assets&&db?` <button class="del" data-foto="${esc(v.id)}">📷 Subir foto</button>`:'')):''}</td><td class="r">${fmt(v.total)}</td><td><button class="del" data-del="${esc(v.id)}">Anular</button></td></tr>`).join('');
   }
   $('vacioDia').textContent=modo==='mes'?'Todavía no hay ventas este mes.':'Todavía no hay ventas este día.';
   $('vacioDia').style.display=vs.length?'none':'';
@@ -224,6 +253,8 @@ function renderRes(){
 }
 const borrando=new Set();
 $('tabla').addEventListener('click',async e=>{
+  const im=e.target.closest('[data-ver]');if(im){ver('/_blob/'+encodeURIComponent(im.dataset.ver));return}
+  const fb=e.target.closest('[data-foto]');if(fb){fotoPara=fb.dataset.foto;$('fotoLuego').click();return}
   const b=e.target.closest('[data-del]');if(!b)return;const id=b.dataset.del;
   if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='¿Seguro?';setTimeout(()=>{b.dataset.ok='';b.textContent='Anular'},3000);return}
   if(borrando.has(id))return;borrando.add(id);
@@ -266,6 +297,10 @@ $('tGastos').addEventListener('click',async e=>{
   if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='¿Seguro?';setTimeout(()=>{b.dataset.ok='';b.textContent='Borrar'},3000);return}
   try{if(db)await db.collection('gastos').doc(id).delete();else{LS.set('gastos',LS.get('gastos',[]).filter(g=>g.id!==id));gastos=gastos.filter(g=>g.id!==id);renderRes()}}catch(err){aviso('No se pudo borrar.',true)}
 });
+$('fotoLuego').addEventListener('change',async()=>{
+  const f=$('fotoLuego').files[0],id=fotoPara;$('fotoLuego').value='';if(!f||!id||!db)return;
+  aviso('Subiendo foto…');try{const fid=await subirFoto(f);await db.collection('ventas').doc(id).update({foto:fid});aviso('Foto guardada')}catch(e){aviso('No se pudo subir la foto.',true)}
+});
 $('dia').addEventListener('change',()=>{dia=$('dia').value||hoy();escuchar()});
 
 function renderEditor(){
@@ -283,7 +318,10 @@ renderEditor();renderCart();renderRes();
 
 (async()=>{
   try{db=window.claude?await window.claude.use('db'):null}catch(e){db=null}
-  if(!db){prods=LS.get('prods',DEF);renderEditor();renderCart();$('estado').textContent='Guardando solo en este dispositivo';escuchar();return}
+  if(!db){$('fotoBtn').hidden=true;$('fotoNo').hidden=false;$('fotoNo').textContent='Las fotos se guardan solo cuando la caja está conectada a la nube.';prods=LS.get('prods',DEF);renderEditor();renderCart();$('estado').textContent='Guardando solo en este dispositivo';escuchar();return}
+  try{assets=await window.claude.use('assets')}catch(e){assets=null}
+  if(!assets){$('fotoBtn').hidden=true;$('fotoNo').hidden=false}
+  renderRes();
   db.doc('config/caja').onSnapshot(s=>{const b=s.exists&&s.data().base;defBase=typeof b==='number'?b:null;renderRes()},()=>{});
   db.doc('config/productos').onSnapshot(s=>{const l=s.exists&&s.data().lista;if(Array.isArray(l)&&l.length){prods=l.filter(p=>p&&typeof p.n==='string'&&typeof p.p==='number');cart={};renderEditor();renderCart()}},()=>{});
   escuchar();
