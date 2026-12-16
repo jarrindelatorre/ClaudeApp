@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      /* Mención Especial Premios TAL 2026 · el arte se arma por partes en 3 s */
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: #fff; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #fff; }
+      #stage { position: absolute; inset: 0; }
+      /* lienzo en coordenadas del arte (2000×1120) escalado a 1920 de ancho */
+      #art { position: absolute; left: 0; top: 2px; width: 2000px; height: 1120px; transform: scale(0.96); transform-origin: 0 0; }
+      .ly { position: absolute; inset: 0; background: url("assets/arte.webp") 0 0 / 2000px 1120px no-repeat; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="10" data-width="1920" data-height="1080">
+      <div id="stage" class="clip" data-start="0" data-duration="10" data-track-index="0">
+        <div id="push" style="position: absolute; inset: 0; transform-origin: 70% 55%">
+          <div id="art">
+            <div class="ly" id="foto" style="clip-path: polygon(0 0, 965px 0, 880px 272px, 545px 1120px, 0 1120px)"></div>
+            <div class="ly" id="barra" style="clip-path: polygon(965px 0, 2000px 0, 2000px 272px, 880px 272px)"></div>
+            <div class="ly" id="tal" style="clip-path: inset(80px 40px 840px 1440px)"></div>
+            <div class="ly" id="t1" style="clip-path: inset(425px 140px 620px 830px)"></div>
+            <div class="ly" id="t2" style="clip-path: inset(500px 280px 565px 960px)"></div>
+            <div class="ly" id="t3" style="clip-path: inset(575px 100px 455px 800px)"></div>
+            <div class="ly" id="t4" style="clip-path: inset(665px 130px 410px 820px)"></div>
+            <div class="ly" id="t5" style="clip-path: inset(765px 130px 185px 820px)"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const E = "power3.out";
+      // 0–0.8 s: la foto entra desde la izquierda con la curva turquesa
+      tl.fromTo("#foto", { x: -700, opacity: 0 }, { x: 0, opacity: 1, duration: 0.8, ease: "power4.out" }, 0);
+      // 0.3–1.0 s: la barra azul baja con los logos
+      tl.fromTo("#barra", { y: -280 }, { y: 0, duration: 0.7, ease: "power4.out" }, 0.3);
+      tl.fromTo("#tal", { y: -280 }, { y: 0, duration: 0.7, ease: "power4.out" }, 0.3);
+      // 1.0–3.0 s: los textos por líneas
+      tl.fromTo("#t1", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: E }, 1.0);
+      tl.fromTo("#t2", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: E }, 1.25);
+      tl.fromTo("#t3", { scale: 0.85, opacity: 0, transformOrigin: "1350px 620px" }, { scale: 1, opacity: 1, duration: 0.6, ease: "back.out(1.6)" }, 1.6);
+      tl.fromTo("#t4", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: E }, 2.0);
+      tl.fromTo("#t5", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: E }, 2.4);
+      // la mención especial resalta cuando todo está armado
+      tl.fromTo("#tal", { scale: 1 }, { scale: 1.06, transformOrigin: "1530px 135px", duration: 0.3, ease: "power2.out", yoyo: true, repeat: 1, immediateRender: false }, 3.0);
+      // 3–10 s: acercamiento muy lento
+      tl.fromTo("#push", { scale: 1 }, { scale: 1.03, duration: 7, ease: "sine.inOut" }, 3.0);
+      tl.set({}, {}, 10);
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
