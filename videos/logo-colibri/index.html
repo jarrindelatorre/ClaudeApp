@@ -51,7 +51,6 @@
           <img id="lockE" src="assets/lockup-emblema.png" alt="" style="position: absolute; inset: 0; width: 1000px; opacity: 0" />
           <img id="lockT" src="assets/lockup-texto.png" alt="Festival Internacional de Música de Esmeraldas 2027" style="position: absolute; inset: 0; width: 1000px; clip-path: inset(0 100% 0 0)" />
         </div>
-        <div id="sheen"></div>
       </div>
     </div>
     <script>
@@ -94,7 +93,6 @@
       // el nombre aparece de izquierda a derecha
       tl.fromTo("#lockT", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.9, ease: "power3.out" }, 4.8);
       tl.fromTo("#lockT", { x: -30 }, { x: 0, duration: 0.9, ease: "power3.out" }, 4.8);
-      tl.fromTo("#sheen", { x: 0 }, { x: 1700, duration: 1.2, ease: "power2.inOut" }, 5.8);
       tl.fromTo("#lock", { scale: 1 }, { scale: 1.03, duration: 2.2, ease: "sine.inOut", immediateRender: false }, 5.3);
       tl.set({}, {}, DUR);
       window.__timelines["main"] = tl;
