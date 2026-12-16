@@ -20,9 +20,9 @@
       <div id="stage" class="clip" data-start="0" data-duration="10" data-track-index="0">
         <div id="push" style="position: absolute; inset: 0; transform-origin: 70% 55%">
           <div id="art">
-            <div class="ly" id="foto" style="clip-path: polygon(0 0, 965px 0, 880px 272px, 545px 1120px, 0 1120px)"></div>
-            <div class="ly" id="barra" style="clip-path: polygon(965px 0, 2000px 0, 2000px 272px, 880px 272px)"></div>
-            <div class="ly" id="tal" style="clip-path: inset(80px 40px 840px 1440px)"></div>
+            <div class="ly" id="foto" style="clip-path: polygon(0 0, 870px 0px, 908px 40px, 906px 80px, 897px 120px, 874px 160px, 849px 200px, 825px 240px, 801px 280px, 778px 320px, 756px 360px, 734px 400px, 714px 440px, 693px 480px, 674px 520px, 655px 560px, 637px 600px, 620px 640px, 603px 680px, 587px 720px, 572px 760px, 559px 800px, 546px 840px, 533px 880px, 522px 920px, 513px 960px, 504px 1000px, 496px 1040px, 490px 1080px, 486px 1119px, 0 1120px)"></div>
+            <div id="barraW" style="position: absolute; inset: 0"><div class="ly" id="barraIn" style="clip-path: polygon(870px 0px, 908px 40px, 906px 80px, 897px 120px, 874px 160px, 849px 200px, 825px 240px, 801px 280px, 2000px 272px, 2000px 0)"></div></div>
+            <img id="siete" src="assets/siete.png" alt="" style="position: absolute; left: 0; top: 0; width: 2000px; height: 1120px" />
             <div class="ly" id="t1" style="clip-path: inset(425px 140px 620px 830px)"></div>
             <div class="ly" id="t2" style="clip-path: inset(500px 280px 565px 960px)"></div>
             <div class="ly" id="t3" style="clip-path: inset(575px 100px 455px 800px)"></div>
@@ -35,19 +35,19 @@
     <script>
       const tl = gsap.timeline({ paused: true });
       const E = "power3.out";
-      // 0–0.8 s: la foto entra desde la izquierda con la curva turquesa
-      tl.fromTo("#foto", { x: -700, opacity: 0 }, { x: 0, opacity: 1, duration: 0.8, ease: "power4.out" }, 0);
-      // 0.3–1.0 s: la barra azul baja con los logos
-      tl.fromTo("#barra", { y: -280 }, { y: 0, duration: 0.7, ease: "power4.out" }, 0.3);
-      tl.fromTo("#tal", { y: -280 }, { y: 0, duration: 0.7, ease: "power4.out" }, 0.3);
+      // 0–0.7 s: el 7 turquesa se dibuja limpio de arriba hacia abajo sobre blanco
+      tl.fromTo("#siete", { clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0% 0)", duration: 0.7, ease: "power2.inOut" }, 0);
+      // 0.6–1.2 s: aparece la foto detrás del 7, desde la izquierda
+      tl.fromTo("#foto", { clipPath: "polygon(0 0, 0px 0px, 0px 40px, 0px 80px, 0px 120px, 0px 160px, 0px 200px, 0px 240px, 0px 280px, 0px 320px, 0px 360px, 0px 400px, 0px 440px, 0px 480px, 0px 520px, 0px 560px, 0px 600px, 0px 640px, 0px 680px, 0px 720px, 0px 760px, 0px 800px, 0px 840px, 0px 880px, 0px 920px, 0px 960px, 0px 1000px, 0px 1040px, 0px 1080px, 0px 1119px, 0 1120px)" }, { clipPath: "polygon(0 0, 870px 0px, 908px 40px, 906px 80px, 897px 120px, 874px 160px, 849px 200px, 825px 240px, 801px 280px, 778px 320px, 756px 360px, 734px 400px, 714px 440px, 693px 480px, 674px 520px, 655px 560px, 637px 600px, 620px 640px, 603px 680px, 587px 720px, 572px 760px, 559px 800px, 546px 840px, 533px 880px, 522px 920px, 513px 960px, 504px 1000px, 496px 1040px, 490px 1080px, 486px 1119px, 0 1120px)", duration: 0.6, ease: "power3.out" }, 0.6);
+      // 0.9–1.4 s: la barra azul entra desde la derecha
+      tl.fromTo("#barraW", { clipPath: "inset(0 0 0 100%)" }, { clipPath: "inset(0 0 0 0%)", duration: 0.6, ease: "power3.inOut" }, 0.9);
       // 1.0–3.0 s: los textos por líneas
-      tl.fromTo("#t1", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: E }, 1.0);
-      tl.fromTo("#t2", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: E }, 1.25);
-      tl.fromTo("#t3", { scale: 0.85, opacity: 0, transformOrigin: "1350px 620px" }, { scale: 1, opacity: 1, duration: 0.6, ease: "back.out(1.6)" }, 1.6);
-      tl.fromTo("#t4", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: E }, 2.0);
-      tl.fromTo("#t5", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: E }, 2.4);
+      tl.fromTo("#t1", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: E }, 1.4);
+      tl.fromTo("#t2", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: E }, 1.6);
+      tl.fromTo("#t3", { scale: 0.85, opacity: 0, transformOrigin: "1350px 620px" }, { scale: 1, opacity: 1, duration: 0.6, ease: "back.out(1.6)" }, 1.9);
+      tl.fromTo("#t4", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: E }, 2.25);
+      tl.fromTo("#t5", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: E }, 2.5);
       // la mención especial resalta cuando todo está armado
-      tl.fromTo("#tal", { scale: 1 }, { scale: 1.06, transformOrigin: "1530px 135px", duration: 0.3, ease: "power2.out", yoyo: true, repeat: 1, immediateRender: false }, 3.0);
       // 3–10 s: acercamiento muy lento
       tl.fromTo("#push", { scale: 1 }, { scale: 1.03, duration: 7, ease: "sine.inOut" }, 3.0);
       tl.set({}, {}, 10);
