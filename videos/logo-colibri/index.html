@@ -85,7 +85,7 @@
       // el círculo florece desde el centro, detrás del colibrí
       tl.fromTo("#cc", { attr: { r: 0 } }, { attr: { r: 520 }, duration: 1.2, ease: "expo.out" }, 2.1);
       // empieza al revés y gira a su posición
-      tl.fromTo("#logo", { rotation: 180, scale: 0.92 }, { rotation: 0, scale: 1, duration: 1.1, ease: "back.inOut(1.4)" }, 2.6);
+      tl.fromTo("#logo", { rotation: 180, scale: 0.92 }, { rotation: 0, scale: 1, duration: 3.6, ease: "back.out(1.2)" }, 0.1);
       // fondo verde desde el centro del círculo; el emblema viaja a su lugar en el logo completo
       tl.fromTo("#bgTeal", { clipPath: "circle(0% at 46.8% 46.5%)" }, { clipPath: "circle(80% at 46.8% 46.5%)", duration: 0.9, ease: "power3.inOut" }, 3.8);
       tl.to("#mover", { x: 8.7, y: 329.1, scale: 0.4162, duration: 0.9, ease: "power3.inOut" }, 3.8);
