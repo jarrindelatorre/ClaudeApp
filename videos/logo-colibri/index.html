@@ -36,7 +36,7 @@
               </mask>
             </defs>
             <image href="assets/circulo.png" width="1684" height="1462" clip-path="url(#circClip)" />
-            <circle id="ring0" cx="778" cy="671" r="493" fill="none" stroke="#7fa7a9" stroke-width="4" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" transform="rotate(-90 778 671)" />
+            <path id="ring0" d="M778 178 A493 493 0 0 1 778 1164 A493 493 0 0 1 778 178" fill="none" stroke="#6f9a9c" stroke-width="5" stroke-linecap="round" stroke-dasharray="3100 3100" stroke-dashoffset="3100" />
             <image href="assets/trazos.png" width="1684" height="1462" mask="url(#m)" />
           <path id="g-head" d="M563 420 L569 415 L575 410 L581 406 L587 402 L593 399 L599 396 L605 393 L611 391 L617 389 L623 387 L629 386 L635 385 L641 384 L647 384 L653 384 L659 384 L665 385 L671 386 L677 388 L683 390 L689 392 L695 395 L701 398 L707 402 L713 406 L719 411 L725 417 L731 423 L736 429 L741 435 L745 441 L749 447 L752 453 L754 459 L756 465 L758 471 L760 477 L760 483 L762 489 L761 495 L762 501 L762 507 L761 513 L761 517" fill="none" stroke="none" />
           <path id="g-wingL" d="M554 422 L548 421 L542 420 L536 420 L530 419 L524 419 L518 418 L512 418 L506 418 L500 418 L494 417 L488 417 L482 417 L476 417 L470 417 L464 417 L458 417 L452 417 L446 417 L440 418 L434 418 L428 418 L422 419 L416 419 L410 420 L404 420 L398 421 L392 421 L386 422 L380 423 L374 423 L368 424 L362 425 L356 426 L350 426 L344 427 L338 428 L332 429 L326 430 L320 431 L314 432 L308 433 L302 434 L296 435 L290 436 L284 438 L278 439 L272 440 L266 441 L260 443 L254 444 L248 445 L242 446 L236 448 L230 449 L224 451 L218 452 L212 454 L206 455 L200 457 L194 459 L188 460 L185 461" fill="none" stroke="none" />
@@ -88,7 +88,7 @@
         }
       });
       // el círculo florece desde el centro, detrás del colibrí
-      tl.fromTo("#ring0", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.6, ease: "power2.inOut" }, 0.8);
+      tl.fromTo("#ring0", { attr: { "stroke-dashoffset": 3100 } }, { attr: { "stroke-dashoffset": 0 }, duration: 2.0, ease: "power1.inOut" }, 0.4);
       // empieza al revés y gira a su posición
       tl.fromTo("#logo", { rotation: -90, scale: 1.45 }, { rotation: 0, scale: 1, duration: 2.4, ease: "power3.out" }, 0);
       tl.fromTo("#logo", { filter: "blur(10px)" }, { filter: "blur(0px)", duration: 0.9, ease: "power2.out" }, 0);
@@ -102,9 +102,8 @@
       // el nombre aparece de izquierda a derecha
       tl.fromTo("#lt1", { x: -50, opacity: 0, filter: "blur(6px)" }, { x: 0, opacity: 1, filter: "blur(0px)", duration: 0.6, ease: "power4.out" }, 3.55);
       tl.fromTo("#lt2", { x: -50, opacity: 0, filter: "blur(6px)" }, { x: 0, opacity: 1, filter: "blur(0px)", duration: 0.6, ease: "power4.out" }, 3.95);
-      // «2027» llega al final como un guiño: cae con rebote, se inclina y vuelve
-      tl.fromTo("#lt3", { y: -60, rotation: -14, scale: 0.5, opacity: 0 }, { y: 0, rotation: 0, scale: 1, opacity: 1, duration: 0.6, ease: "back.out(3)" }, 4.9);
-      tl.to("#lt3", { rotation: 7, scale: 1.08, duration: 0.16, ease: "power2.out", yoyo: true, repeat: 1 }, 5.55);
+      // «2027» al final: aparece despacio, enfocándose y elevándose apenas (elegante, sin rebote)
+      tl.fromTo("#lt3", { opacity: 0, y: 14, scale: 0.96, filter: "blur(12px)" }, { opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 1.3, ease: "power2.out" }, 4.75);
       tl.fromTo("#lock", { scale: 0.94 }, { scale: 1.04, duration: 3.6, ease: "power1.out" }, 3.4);
       const bx = 219, by = 541;
       for (let i = 0; i < 26; i++) {
