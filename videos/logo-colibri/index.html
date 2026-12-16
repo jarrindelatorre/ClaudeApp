@@ -48,7 +48,6 @@
           <div id="sparks"></div>
         </div>
         </div>
-        <div id="ring" style="position: absolute; left: 119px; top: 441px; width: 200px; height: 200px; border-radius: 50%; border: 6px solid rgba(255, 255, 255, 0.9); opacity: 0"></div>
         <div id="flash" style="position: absolute; inset: 0; background: #fff; opacity: 0"></div>
         <div id="burst" style="position: absolute; inset: 0"></div>
         <div id="lock" style="position: absolute; left: 40px; top: 361px; width: 1000px; height: 358px">
@@ -94,7 +93,6 @@
       tl.fromTo("#logo", { filter: "blur(10px)" }, { filter: "blur(0px)", duration: 0.9, ease: "power2.out" }, 0);
       // fondo verde desde el centro del círculo; el emblema viaja a su lugar en el logo completo
       tl.fromTo("#bgTeal", { clipPath: "circle(0% at 46.8% 46.5%)" }, { clipPath: "circle(80% at 46.8% 46.5%)", duration: 0.7, ease: "power4.inOut" }, 2.85);
-      tl.fromTo("#ring", { scale: 0.2, opacity: 0.9 }, { scale: 3.2, opacity: 0, duration: 1.0, ease: "power2.out" }, 2.95);
       tl.fromTo("#flash", { opacity: 0 }, { opacity: 0.85, duration: 0.12, ease: "power1.out", yoyo: true, repeat: 1 }, 2.85);
       tl.to("#mover", { x: 8.7, y: 329.1, scale: 0.4162, duration: 0.75, ease: "power4.inOut" }, 2.85);
       tl.to("#lockE", { opacity: 1, duration: 0.3, ease: "power1.out" }, 3.45);
