@@ -85,7 +85,6 @@
         }
       });
       // el círculo florece desde el centro, detrás del colibrí
-      tl.fromTo("#cc", { attr: { r: 0 } }, { attr: { r: 520 }, duration: 0.9, ease: "expo.out" }, 2.0);
       // empieza al revés y gira a su posición
       tl.fromTo("#logo", { rotation: 90, scale: 1.45 }, { rotation: 0, scale: 1, duration: 2.4, ease: "power3.out" }, 0);
       tl.fromTo("#logo", { filter: "blur(10px)" }, { filter: "blur(0px)", duration: 0.9, ease: "power2.out" }, 0);
